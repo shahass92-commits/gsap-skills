@@ -3,116 +3,157 @@
 <head>
 <meta charset="utf-8">
 <title>Compass Nexus iQ hero</title>
-<meta name="claude:search" content="A scroll-driven hero section for Compass Nexus iQ. Scrolling gathers a glowing sphere of points into a compass needle that locks onto a bearing, docks into the logo and flows into a wave under a call to action. Built with GSAP ScrollTrigger, animated lettering and rolling counters, in dark and light themes.">
+<meta name="claude:search" content="A scroll-driven hero section for Compass Nexus iQ. Scrolling gathers a glowing sphere of points into a compass needle that locks onto a bearing on a drawn dial, docks into the logo and flows into a wave under a call to action. Built with GSAP ScrollTrigger, animated lettering and rolling counters, in dark and light themes.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="We build AI agents and digital experiences that turn complex data into clear decisions.">
 <meta name="theme-color" content="#02040b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@1&display=swap">
 <style>
-/* Layout: one pinned, rounded frame. Copy column left, point field right (stacked on portrait).
+/* Layout: one pinned, rounded frame. Copy column left, compass instrument right (stacked on portrait).
    Three chapters share one grid cell and ScrollTrigger scrubs between them. */
 :root{
   color-scheme:dark;
-  --bg:#02040b;--frame-a:#070b14;--frame-b:#010309;--nebula:#031028;
-  --ink:#f7f9ff;--muted:#adb9ce;--nav:#aab3c4;
-  --blue-1:#c3e4ff;--blue-2:#76b6ff;--blue-3:#377dff;--accent:#5da7ff;
-  --gold:#f2c46d;
-  --hairline:rgba(173,199,255,.17);--glass:rgba(12,18,34,.42);--glass-solid:#0b1222;--rim:rgba(238,247,255,.26);
+  /* surfaces and ink, tinted toward the brand hue */
+  --bg:oklch(10.8% .022 264);--frame-a:oklch(15% .021 264);--frame-b:oklch(9.7% .022 259);--nebula:oklch(17.7% .054 259);
+  --ink:oklch(98.2% .008 271);--muted:oklch(78.3% .033 262);--nav:oklch(76.5% .026 263);--idle:oklch(54.7% .039 263);
+  /* one blue family; brass gold is kept for the bearing, key numerals and the main action */
+  --blue-1:oklch(90.4% .051 243);--blue-2:oklch(76.3% .125 253);--blue-3:oklch(61.8% .206 261);--accent:oklch(71.9% .149 254);
+  --spark:oklch(89.2% .062 235);--focus:oklch(77.1% .122 250);
+  --gold:oklch(84.3% .118 82);--gold-hi:oklch(94% .067 87);--gold-lo:oklch(81.8% .132 81);
+  /* light sources drawn on the canvases */
+  --glow-bright:oklch(66.8% .18 253);--glow:oklch(53.7% .248 262);--glow-deep:oklch(30.3% .166 264);
+  --field-deep:oklch(46.8% .302 264);--field-bright:oklch(80.9% .137 222);--field-gold:oklch(81.9% .154 73);
+  /* glass */
+  --hairline:oklch(80% .09 265 / .17);--glass:oklch(18% .045 265 / .42);--glass-solid:oklch(18.5% .035 265);
+  --rim:oklch(97% .015 245 / .26);--sheen:oklch(99% .004 264 / .1);--shade:oklch(5% .02 264 / .3);
+  --pill-a:oklch(99% .004 264);--pill-b:oklch(92.9% .034 264);--pill-ink:oklch(19.8% .039 263);
+  --mark-ring:oklch(69.9% .159 258);--mark-line:oklch(90.1% .054 240);
   --edge:clamp(8px,1.1vw,24px);--inset:clamp(24px,5vw,98px);--round:clamp(24px,2.4vw,54px);
   --bar-top:clamp(16px,3.6vh,48px);--bar-h:clamp(58px,8vh,76px);
   --font:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display:'Instrument Serif','Cormorant Garamond',Georgia,serif;
 }
 :root[data-mode="light"]{
   color-scheme:light;
-  --bg:#dfe7f5;--frame-a:#fbfcff;--frame-b:#eaf0fa;--nebula:#cfe0ff;
-  --ink:#0b1530;--muted:#3f4d69;--nav:#47567a;
-  --blue-1:#0a3a9c;--blue-2:#1253c9;--blue-3:#1f6cf0;--accent:#1f6cf0;
-  --gold:#8a5a00;
-  --hairline:rgba(20,50,120,.16);--glass:rgba(255,255,255,.6);--glass-solid:#f5f8fe;--rim:rgba(255,255,255,.9);
+  --bg:oklch(92.6% .021 262);--frame-a:oklch(99.1% .004 271);--frame-b:oklch(95.4% .015 261);--nebula:oklch(90.4% .046 263);
+  --ink:oklch(20.4% .056 266);--muted:oklch(42% .05 264);--nav:oklch(45.6% .062 267);--idle:oklch(67.9% .043 265);
+  --blue-1:oklch(38.9% .167 262);--blue-2:oklch(48.2% .194 261);--blue-3:oklch(56.6% .212 261);--accent:oklch(56.6% .212 261);
+  --spark:oklch(48.2% .194 261);--focus:oklch(48.2% .194 261);
+  --gold:oklch(49% .108 73);
+  --glow-bright:oklch(71.2% .15 262);--glow:oklch(61.6% .207 263);--glow-deep:oklch(64.5% .189 264);
+  --field-deep:oklch(33.1% .178 266);--field-bright:oklch(56.2% .181 255);--field-gold:oklch(65% .147 64);
+  --hairline:oklch(38% .12 262 / .16);--glass:oklch(99% .006 265 / .6);--glass-solid:oklch(97.9% .009 265);
+  --rim:oklch(99% .004 264 / .9);--sheen:oklch(99% .004 264 / .6);--shade:oklch(35% .08 264 / .16);
+  --mark-ring:oklch(56.6% .212 261);--mark-line:oklch(38.9% .167 262);
 }
 *{box-sizing:border-box}
-html{background:var(--bg);scrollbar-color:rgba(93,143,240,.45) var(--bg);-webkit-text-size-adjust:100%}
+html{background:var(--bg);scrollbar-color:oklch(65% .14 262 / .45) var(--bg);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--font);-webkit-font-smoothing:antialiased}
 a,button{font:inherit;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:2px solid #75baff;outline-offset:4px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+::selection{background:var(--accent);color:var(--frame-b)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- frame and field ---------- */
 .hero{position:relative}
 .frame{position:relative;margin:var(--edge);border-radius:var(--round);overflow:hidden;isolation:isolate;
   background:radial-gradient(ellipse at 75% 32%,var(--nebula),transparent 48%),linear-gradient(127deg,var(--frame-a),var(--frame-b) 55%)}
+/* film grain over the light field, under the copy */
+.frame::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;opacity:.4;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 .frame::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;
-  box-shadow:inset 0 1px 1px var(--rim),inset 0 0 0 1px var(--hairline),inset 0 0 28px rgba(118,166,255,.07)}
+  box-shadow:inset 0 1px 1px var(--rim),inset 0 0 0 1px var(--hairline),inset 0 0 28px oklch(72% .13 261 / .07)}
 html.anim .hero{height:100vh;height:100svh;min-height:340px;overflow:hidden}
 html.anim .frame{position:absolute;inset:var(--edge);margin:0;
   left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right))}
 .field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.fallback{position:absolute;display:none;pointer-events:none;filter:drop-shadow(0 0 18px #2171ff)}
+.fallback{position:absolute;display:none;pointer-events:none;filter:drop-shadow(0 0 18px var(--glow))}
+.fallback circle{stroke:var(--accent)}
+.fallback path{stroke:var(--spark)}
 .no-webgl .fallback{display:block}
 .no-webgl .pts{display:none}
 .lock-ring{position:absolute;z-index:1;border-radius:50%;border:1.5px solid var(--gold);pointer-events:none;visibility:hidden;opacity:0;
-  box-shadow:0 0 28px rgba(242,196,109,.45),inset 0 0 28px rgba(242,196,109,.2)}
+  box-shadow:0 0 28px oklch(84% .12 82 / .45),inset 0 0 28px oklch(84% .12 82 / .2)}
+.coords{position:absolute;z-index:3;right:calc(var(--inset) * .34);top:50%;margin:0;transform:translateY(-50%);writing-mode:vertical-rl;
+  color:var(--nav);font-size:.66rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;white-space:nowrap;pointer-events:none}
+.pointer-needle{position:absolute;left:0;top:0;z-index:7;width:38px;height:38px;margin:-19px 0 0 -19px;pointer-events:none;visibility:hidden;opacity:0}
+.pointer-needle svg{display:block;width:100%;height:100%}
+.pointer-needle circle{fill:var(--glass-solid);fill-opacity:.72;stroke:var(--accent);stroke-opacity:.55;stroke-width:1.4}
+.pointer-needle .n{fill:var(--gold)}
+.pointer-needle .s{fill:var(--idle)}
+html:not(.anim) .coords,html:not(.anim) .pointer-needle{display:none}
 
 /* ---------- header ---------- */
 .bar{position:absolute;z-index:4;left:var(--inset);right:var(--inset);top:max(var(--bar-top),env(safe-area-inset-top));height:var(--bar-h);
   display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 10px 0 20px;border-radius:999px;
-  background:var(--glass);border:1px solid var(--hairline);box-shadow:0 12px 30px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.1);
+  background:var(--glass);border:1px solid var(--hairline);box-shadow:0 12px 30px var(--shade),inset 0 1px 1px var(--sheen);
   backdrop-filter:blur(22px) saturate(1.45);-webkit-backdrop-filter:blur(22px) saturate(1.45)}
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.bar{background:var(--glass-solid)}}
-.brand{display:flex;align-items:center;gap:11px;color:inherit;text-decoration:none;white-space:nowrap;
+.brand{display:flex;align-items:center;gap:11px;min-height:44px;color:inherit;text-decoration:none;white-space:nowrap;
   font-size:clamp(1rem,1.45vw,1.3rem);font-weight:700;letter-spacing:-.035em}
 .brand b{color:var(--accent)}
-#mark{width:clamp(30px,2.8vw,42px);aspect-ratio:1;overflow:visible;filter:drop-shadow(0 0 5px #2171ff)}
+#mark{width:clamp(30px,2.8vw,42px);aspect-ratio:1;overflow:visible;filter:drop-shadow(0 0 5px var(--glow))}
+#mark circle{stroke:var(--mark-ring)}
+#mark path{stroke:var(--mark-line)}
 :root[data-mode="light"] #mark{filter:none}
-:root[data-mode="light"] #mark circle{stroke:#1f6cf0}
-:root[data-mode="light"] #mark path{stroke:#0a3a9c}
 .tabs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:clamp(20px,3vw,56px)}
-.tabs a{position:relative;padding:10px 0;color:var(--nav);font-size:.94rem;text-decoration:none;transition:color .2s}
+.tabs a{position:relative;display:inline-flex;align-items:center;min-height:44px;color:var(--nav);font-size:.94rem;text-decoration:none;transition:color .2s}
+.tabs a::after{content:"";position:absolute;inset:0 -8px}
 .tabs a:hover,.tabs a[aria-current]{color:var(--ink)}
-.tab-dot{position:absolute;left:0;top:50%;width:6px;height:6px;margin:-3px 0 0 -13px;border-radius:50%;background:var(--accent);box-shadow:0 0 9px 2px rgba(26,120,255,.85)}
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 1.45rem;border-radius:999px;
-  font-size:.9rem;font-weight:700;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;color:#0c1527;
-  background:linear-gradient(169deg,#fff,#dce8ff);box-shadow:0 0 16px rgba(103,153,255,.25),inset 0 1px #fff;transition:box-shadow .2s}
-.pill:hover{box-shadow:0 0 30px rgba(67,124,255,.5),inset 0 1px #fff}
-:root[data-mode="light"] .bar .pill{background:#0b1530;color:#fff;box-shadow:0 6px 18px rgba(11,21,48,.2)}
-.pill-gold{background:linear-gradient(169deg,#ffe9b8,#efba55);box-shadow:0 0 24px rgba(242,196,109,.3),inset 0 1px rgba(255,255,255,.55)}
-.pill-gold:hover{box-shadow:0 0 34px rgba(242,196,109,.55),inset 0 1px rgba(255,255,255,.55)}
-.pill svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab-dot{position:absolute;left:0;top:50%;width:6px;height:6px;margin:-3px 0 0 -13px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 9px 2px oklch(62% .2 259 / .85)}
+.pill{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 1.45rem;border-radius:999px;
+  font-size:.9rem;font-weight:700;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;color:var(--pill-ink);
+  background:linear-gradient(169deg,var(--pill-a),var(--pill-b));box-shadow:0 0 16px oklch(68% .16 263 / .25),inset 0 1px var(--pill-a);transition:box-shadow .2s}
+.pill::before{content:"";position:absolute;inset:-6px 0}
+.pill:hover{box-shadow:0 0 30px oklch(60% .2 263 / .5),inset 0 1px var(--pill-a)}
+:root[data-mode="light"] .bar .pill{background:var(--ink);color:var(--frame-a);box-shadow:0 6px 18px var(--shade)}
+/* the main action: brass, with a band of light that crosses it on hover */
+.pill-gold{color:var(--pill-ink);
+  background:linear-gradient(110deg,transparent 40%,oklch(99% .03 95 / .85) 50%,transparent 60%) 100% 0/260% 100% no-repeat,
+    linear-gradient(169deg,var(--gold-hi),var(--gold-lo));
+  box-shadow:0 0 24px oklch(84% .12 82 / .3),inset 0 1px oklch(99% .02 95 / .55);transition:box-shadow .2s,background-position .9s cubic-bezier(.22,1,.36,1)}
+.pill-gold:hover{background-position:0 0,0 0;box-shadow:0 0 36px oklch(84% .12 82 / .55),inset 0 1px oklch(99% .02 95 / .55)}
+.pill svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.pill:hover svg{transform:translateX(3px)}
 
 /* ---------- chapters ---------- */
 .story{position:relative;z-index:2;display:flex;flex-direction:column;gap:72px;padding:calc(var(--bar-top) + var(--bar-h) + 72px) calc(var(--inset) + 1.8vw) 72px}
 html.anim .story{position:absolute;inset:0;display:grid;grid-template:100%/100%;align-items:center;gap:0;pointer-events:none;
   padding:calc(var(--bar-top) + var(--bar-h)) calc(var(--inset) + 1.8vw) clamp(70px,11vh,108px)}
-html.anim:not(.ready) :is(.chapter,.bar,.controls){visibility:hidden}
+html.anim:not(.ready) :is(.chapter,.bar,.controls,.coords){visibility:hidden}
 html:not(.anim) .readout,html:not(.anim) .controls{display:none}
 .chapter{grid-area:1/1;justify-self:start;min-width:0;max-width:min(46vw,720px)}
 .chapter a{pointer-events:auto}
-#nexus{justify-self:center;max-width:800px;text-align:center}
-.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 clamp(14px,2.8vh,32px);color:var(--blue-1);
-  font-size:.76rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
-.eyebrow i{position:relative;flex:none;width:32px;height:1px;background:var(--accent);box-shadow:0 0 7px #2370ff}
-.eyebrow i::after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;border-radius:50%;background:#9ddcff;box-shadow:0 0 9px 2px #2479ff}
+#nexus{justify-self:center;max-width:820px;text-align:center}
+.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 clamp(14px,2.8vh,30px);color:var(--blue-1);
+  font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.idx{color:var(--gold);font-weight:700;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.eyebrow i{position:relative;flex:none;width:32px;height:1px;background:var(--accent);box-shadow:0 0 7px var(--glow)}
+.eyebrow i::after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--spark);box-shadow:0 0 9px 2px var(--glow-bright)}
 #nexus .eyebrow{justify-content:center}
 :root[data-mode="light"] .eyebrow i,:root[data-mode="light"] .eyebrow i::after{box-shadow:none;background:var(--accent)}
-.headline{margin:0 0 0 -.04em;font-weight:400;font-size:clamp(2.9rem,min(7vw,12vh),7rem);line-height:1;letter-spacing:-.045em;
+.headline{margin:0 0 0 -.04em;font-weight:400;font-size:clamp(3rem,min(7.5vw,13vh),8.25rem);line-height:1;letter-spacing:-.048em;
   font-kerning:none;text-rendering:optimizeSpeed}
 /* each line is its own mask, so letters can rise into view */
 .line{display:block;white-space:nowrap;overflow:hidden;padding:.02em .08em .15em 0;margin-bottom:-.15em;perspective:700px}
-.line-glow{width:fit-content;color:transparent;-webkit-background-clip:text;background-clip:text;
+/* the answer to each line is set in an italic display serif, lit in the brand gradient */
+.line-glow{width:fit-content;margin-left:-.05em;padding:0 .18em .17em .07em;font-family:var(--display);font-style:italic;
+  font-size:1.14em;line-height:1;letter-spacing:-.012em;color:transparent;-webkit-background-clip:text;background-clip:text;
   background-image:linear-gradient(110deg,var(--blue-1) 2%,var(--blue-2) 40%,var(--blue-3) 88%)}
 /* once split, the gradient is painted letter by letter instead (background-clip breaks on transformed children) */
 .line-glow.is-split{background-image:none;color:var(--blue-2)}
-#nexus .line-glow{margin-inline:auto}
+#nexus .line-glow{margin-inline:auto;padding-inline:.12em}
 /* split pieces are spans, which ignore transforms while inline */
 .wd,.ch,.lw{display:inline-block}
 .ch{will-change:transform}
-.lede{margin:clamp(16px,3vh,34px) 0 0;max-width:27em;color:var(--muted);font-size:clamp(1rem,1.25vw,1.125rem);line-height:1.62}
+.lede{margin:clamp(14px,2.8vh,30px) 0 0;max-width:27em;color:var(--muted);font-size:clamp(1rem,1.25vw,1.125rem);line-height:1.62}
 #nexus .lede{margin-inline:auto}
 
 /* ---------- number readouts ---------- */
-.readout{display:flex;flex-wrap:wrap;gap:16px clamp(22px,3vw,44px);margin:clamp(18px,3.4vh,38px) 0 0;padding:0;list-style:none}
+.readout{display:flex;flex-wrap:wrap;gap:16px clamp(22px,3vw,44px);margin:clamp(18px,3.2vh,36px) 0 0;padding:0;list-style:none}
 #nexus .readout{justify-content:center}
 .stat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-left:14px;border-left:1px solid var(--hairline);text-align:left}
 .num{display:flex;height:1em;font-size:clamp(1.5rem,min(2.4vw,4vh),2.2rem);font-weight:500;line-height:1;
@@ -123,27 +164,36 @@ html:not(.anim) .readout,html:not(.anim) .controls{display:none}
 .od-strip{display:block}
 .od-strip i{display:block;height:1em;font-style:normal;line-height:1;text-align:center}
 .od-sep{display:block;width:.28em;text-align:center}
-.cta-wrap{margin-top:clamp(18px,3.4vh,34px)}
+.cta-wrap{margin-top:clamp(18px,3.2vh,32px)}
 
 /* ---------- bottom controls ---------- */
 .controls{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:0 calc(var(--inset) + 1.8vw) 24px}
 html.anim .controls{position:absolute;padding:0;left:calc(var(--inset) + 1.8vw);right:calc(var(--inset) + 1.8vw);bottom:max(clamp(14px,3.4vh,44px),env(safe-area-inset-bottom))}
-.next{justify-self:start;display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--muted);font-size:.9rem;text-decoration:none;white-space:nowrap}
+.next{position:relative;justify-self:start;display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--muted);font-size:.9rem;text-decoration:none;white-space:nowrap}
+.next::before{content:"";position:absolute;inset:-4px -6px}
 .next:hover{color:var(--ink)}
 .mouse{display:grid;justify-items:center;width:19px;height:29px;padding-top:5px;border:1.3px solid currentColor;border-radius:14px}
-.mouse i{width:3px;height:6px;border-radius:3px;background:var(--accent);box-shadow:0 0 6px #357aff}
-.progress{position:relative;width:min(26vw,370px);height:1px;background:var(--hairline)}
-.fill{position:absolute;inset:0;background:var(--accent);box-shadow:0 0 8px #276fff;transform:scaleX(0);transform-origin:left}
-.progress i{position:absolute;top:-2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#657188;transition:background .3s,box-shadow .3s}
-.progress i.lit{background:#b4e3ff;box-shadow:0 0 8px 2px #1a70ff}
-:root[data-mode="light"] .progress i.lit{background:#1253c9;box-shadow:0 0 8px 1px rgba(31,108,240,.6)}
+.mouse i{width:3px;height:6px;border-radius:3px;background:var(--accent);box-shadow:0 0 6px var(--glow-bright)}
+/* progress drawn as a route: graduations, three waypoints and a brass marker that travels it */
+.progress{position:relative;width:min(28vw,390px);height:1px;background:var(--hairline)}
+.progress::before{content:"";position:absolute;left:0;right:0;top:-3px;height:7px;
+  background:repeating-linear-gradient(90deg,var(--hairline) 0 1px,transparent 1px 5%)}
+.fill{position:absolute;inset:0;background:var(--accent);box-shadow:0 0 8px var(--glow);transform:scaleX(0);transform-origin:left}
+.progress i{position:absolute;top:-2.5px;width:6px;height:6px;margin-left:-3px;rotate:45deg;background:var(--idle);transition:background .3s,box-shadow .3s}
+.progress i.lit{background:var(--spark);box-shadow:0 0 8px 2px var(--glow-bright)}
+:root[data-mode="light"] .progress i.lit{box-shadow:0 0 8px 1px oklch(57% .21 261 / .6)}
+.ship{position:absolute;left:0;bottom:7px;width:0;height:0;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top:7px solid var(--gold)}
 .tools{justify-self:end;display:flex;gap:8px}
-.tool{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--hairline);border-radius:50%;background:var(--glass);color:var(--ink);cursor:pointer}
+.tool{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--hairline);border-radius:50%;
+  background:var(--glass);color:var(--ink);cursor:pointer;transition:border-color .2s;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tool::before{content:"";position:absolute;inset:-5px;border-radius:50%}
+.tool:hover{border-color:var(--accent)}
 .tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tool .moon,:root[data-mode="light"] .tool .sun{display:none}
 :root[data-mode="light"] .tool .moon{display:block}
 
 /* ---------- responsive ---------- */
+@media (max-width:1100px),(max-aspect-ratio:1/1),(max-height:620px){.coords{display:none}}
 @media (min-aspect-ratio:1/1) and (max-width:960px){.tabs{left:56%}.brand{gap:7px}.tabs a{font-size:.86rem}.bar{padding-left:14px}}
 @media (max-aspect-ratio:1/1){
   :root{--inset:4vw;--edge:8px;--bar-top:12px;--bar-h:54px}
@@ -151,16 +201,16 @@ html.anim .controls{position:absolute;padding:0;left:calc(var(--inset) + 1.8vw);
   .brand{gap:7px;font-size:clamp(.86rem,3.9vw,1.15rem)}
   #mark{width:28px}
   .bar .pill{min-height:42px;padding:0 14px;font-size:.84rem}
-  .tabs{top:calc(100% + 6px);transform:translateX(-50%);gap:34px}
-  html.anim .story{align-items:start;padding:calc(var(--bar-top) + var(--bar-h) + clamp(40px,6.4vh,66px)) 4vw 0}
+  .tabs{top:calc(100% + 4px);transform:translateX(-50%);gap:34px}
+  html.anim .story{align-items:start;padding:calc(var(--bar-top) + var(--bar-h) + clamp(42px,6.4vh,66px)) 4vw 0}
   .chapter{justify-self:center;max-width:32em;text-align:center}
   #nexus{align-self:center;margin-bottom:12vh}
   .eyebrow{justify-content:center;margin-bottom:14px}
   html.anim #signal .eyebrow,html.anim #direction .eyebrow{display:none}
-  .headline{font-size:clamp(2.45rem,min(13vw,7.2vh),5rem)}
-  .line-glow{margin-inline:auto}
-  .lede{margin:12px auto 0;max-width:23em;font-size:clamp(.96rem,2vw,1.1rem);line-height:1.46}
-  .readout{justify-content:center;gap:14px 24px;margin-top:16px}
+  .headline{font-size:clamp(2.45rem,min(12.6vw,7vh),5.5rem)}
+  .line-glow{margin-inline:auto;padding-inline:.12em}
+  .lede{margin:10px auto 0;max-width:23em;font-size:clamp(.96rem,2vw,1.1rem);line-height:1.46}
+  .readout{justify-content:center;gap:14px 24px;margin-top:14px}
   .stat{align-items:center;padding:0;border:0;text-align:center}
   .num{font-size:clamp(1.35rem,6.4vw,1.9rem)}
   .label{font-size:.62rem}
@@ -169,11 +219,10 @@ html.anim .controls{position:absolute;padding:0;left:calc(var(--inset) + 1.8vw);
 }
 @media (max-aspect-ratio:1/1) and (max-height:700px){
   .tabs{top:calc(100% + 1px)}
-  .tabs a{padding:8px 0}
   html.anim .story{padding-top:calc(var(--bar-top) + var(--bar-h) + 46px)}
-  .headline{font-size:clamp(2.2rem,min(12vw,6.4vh),3.4rem)}
-  .lede{margin-top:8px;font-size:.9rem;line-height:1.38}
-  .readout{margin-top:10px}
+  .headline{font-size:clamp(2.2rem,min(11.6vw,6.2vh),3.4rem)}
+  .lede{margin-top:6px;font-size:.9rem;line-height:1.38}
+  .readout{margin-top:9px}
   .num{font-size:1.2rem}
   .label{font-size:.57rem}
   .cta-wrap{margin-top:12px}
@@ -182,7 +231,7 @@ html.anim .controls{position:absolute;padding:0;left:calc(var(--inset) + 1.8vw);
 @media (max-width:380px){
   .bar .pill{padding:0 11px}
   .brand{font-size:.84rem}
-  .tool{width:38px;height:38px}
+  .tool{width:40px;height:40px}
   .next{gap:8px;font-size:.84rem}
 }
 @media (max-width:340px){
@@ -199,19 +248,35 @@ html.anim .controls{position:absolute;padding:0;left:calc(var(--inset) + 1.8vw);
   html.anim .story{padding:54px 4vw 42px}
   .chapter{max-width:50vw}
   .eyebrow{display:none}
-  .headline{font-size:min(6.4vw,12vh)}
-  .lede{margin-top:8px;font-size:.88rem;line-height:1.36}
-  .readout{margin-top:9px}
+  .headline{font-size:min(6.4vw,11.4vh)}
+  .lede{margin-top:6px;font-size:.88rem;line-height:1.36}
+  .readout{margin-top:8px}
   .num{font-size:1.1rem}
   .stat{gap:5px}
   .label{font-size:.55rem}
   .cta-wrap{margin-top:9px}
   .cta-wrap .pill{min-height:36px}
-  html.anim .controls{bottom:3px}
+  html.anim .controls{bottom:4px}
   .next{min-height:36px}
-  .tool{width:34px;height:34px}
+  .tool{width:36px;height:36px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* wide screens: the last chapter opens into two columns, headline left, action right */
+@media (min-aspect-ratio:1/1) and (min-width:961px) and (min-height:561px){
+  #nexus{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);grid-template-rows:auto 1fr auto auto;
+    column-gap:clamp(28px,4.4vw,96px);justify-self:stretch;max-width:none;text-align:left}
+  #nexus .eyebrow{grid-area:1/1;justify-content:flex-start}
+  #nexus .headline{grid-area:2/1/span 3/auto;align-self:end;font-size:clamp(3.4rem,min(8.8vw,16vh),10rem)}
+  #nexus .line-glow{margin-inline:-.05em 0;padding-inline:.07em .18em}
+  #nexus .lede{grid-area:2/2;align-self:end;margin:0}
+  #nexus .readout{grid-area:3/2;justify-content:flex-start;column-gap:clamp(16px,1.9vw,34px)}
+  #nexus .cta-wrap{grid-area:4/2}
+}
+@media (min-aspect-ratio:1/1) and (min-width:961px) and (max-width:1150px) and (min-height:561px){
+  #nexus{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #nexus .readout{column-gap:14px}
+  #nexus .label{letter-spacing:.09em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.pointer-needle{display:none}}
 </style>
 <script>try{if(localStorage.getItem('cniq-theme')==='light')document.documentElement.dataset.mode='light'}catch(e){}document.documentElement.classList.add('anim')</script>
 </head>
@@ -221,8 +286,8 @@ html.anim .controls{position:absolute;padding:0;left:calc(var(--inset) + 1.8vw);
   <div class="frame">
     <canvas class="field" id="ground" aria-hidden="true"></canvas>
     <svg class="fallback" viewBox="42 140 888 888" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="486" cy="584" r="416" stroke="#3f8bff" stroke-width="10"/>
-      <path d="M292 439 H689 Q725 439 701 476 L513 779 Q484 815 472 774 L446 600 L281 481 Q250 439 292 439 Z M446 600 L699 452" stroke="#7fc4ff" stroke-width="14"/>
+      <circle cx="486" cy="584" r="416" stroke-width="10"/>
+      <path d="M292 439 H689 Q725 439 701 476 L513 779 Q484 815 472 774 L446 600 L281 481 Q250 439 292 439 Z M446 600 L699 452" stroke-width="14"/>
     </svg>
     <canvas class="field" id="points" aria-hidden="true"></canvas>
     <div class="lock-ring" aria-hidden="true"></div>
@@ -230,8 +295,8 @@ html.anim .controls{position:absolute;padding:0;left:calc(var(--inset) + 1.8vw);
     <header class="bar">
       <a class="brand" href="#signal" aria-label="Compass Nexus iQ, back to the start">
         <svg id="mark" viewBox="42 140 888 888" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="486" cy="584" r="416" stroke="#5b9eff" stroke-width="32"/>
-          <path d="M292 439 H689 Q725 439 701 476 L513 779 Q484 815 472 774 L446 600 L281 481 Q250 439 292 439 Z M446 600 L699 452" stroke="#bfe4ff" stroke-width="53"/>
+          <circle cx="486" cy="584" r="416" stroke-width="32"/>
+          <path d="M292 439 H689 Q725 439 701 476 L513 779 Q484 815 472 774 L446 600 L281 481 Q250 439 292 439 Z M446 600 L699 452" stroke-width="53"/>
         </svg>
         <span>Compass Nexus <b>iQ</b></span>
       </a>
@@ -246,7 +311,7 @@ html.anim .controls{position:absolute;padding:0;left:calc(var(--inset) + 1.8vw);
 
     <div class="story">
       <article class="chapter" id="signal" aria-label="Signal">
-        <p class="eyebrow"><i aria-hidden="true"></i><span class="eyebrow-text" data-text="AI &amp; Digital Engineering">AI &amp; Digital Engineering</span></p>
+        <p class="eyebrow"><span class="idx" aria-hidden="true">01</span><i aria-hidden="true"></i><span class="eyebrow-text" data-text="AI &amp; Digital Engineering">AI &amp; Digital Engineering</span></p>
         <h1 class="headline"><span class="line">Intelligence</span> <span class="line line-glow">in motion.</span></h1>
         <p class="lede">We build AI agents and digital experiences that turn complex data into clear decisions.</p>
         <ul class="readout">
@@ -256,7 +321,7 @@ html.anim .controls{position:absolute;padding:0;left:calc(var(--inset) + 1.8vw);
       </article>
 
       <article class="chapter" id="direction" aria-label="Direction">
-        <p class="eyebrow"><i aria-hidden="true"></i><span class="eyebrow-text" data-text="Our compass">Our compass</span></p>
+        <p class="eyebrow"><span class="idx" aria-hidden="true">02</span><i aria-hidden="true"></i><span class="eyebrow-text" data-text="Our compass">Our compass</span></p>
         <h2 class="headline"><span class="line">One clear</span> <span class="line line-glow">direction.</span></h2>
         <p class="lede">Every point finds its place. Our compass brings intelligence, design and engineering together.</p>
         <ul class="readout">
@@ -266,7 +331,7 @@ html.anim .controls{position:absolute;padding:0;left:calc(var(--inset) + 1.8vw);
       </article>
 
       <article class="chapter" id="nexus" aria-label="Nexus">
-        <p class="eyebrow"><i aria-hidden="true"></i><span class="eyebrow-text" data-text="Compass Nexus iQ">Compass Nexus iQ</span></p>
+        <p class="eyebrow"><span class="idx" aria-hidden="true">03</span><i aria-hidden="true"></i><span class="eyebrow-text" data-text="Compass Nexus iQ">Compass Nexus iQ</span></p>
         <h2 class="headline"><span class="line">From signal</span> <span class="line line-glow">to action.</span></h2>
         <p class="lede">Explore the systems we build, from custom AI agents to immersive 3D experiences.</p>
         <ul class="readout">
@@ -283,7 +348,7 @@ html.anim .controls{position:absolute;padding:0;left:calc(var(--inset) + 1.8vw);
     <div class="controls">
       <a class="next" href="#direction"><span class="mouse" aria-hidden="true"><i></i></span><span class="hint">Scroll to explore</span></a>
       <div class="progress" role="progressbar" aria-label="Story progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <div class="fill"></div><i class="lit" style="left:0"></i><i style="left:50%"></i><i style="left:100%"></i>
+        <div class="fill"></div><i class="lit" style="left:0"></i><i style="left:50%"></i><i style="left:100%"></i><span class="ship"></span>
       </div>
       <div class="tools">
         <button class="tool" id="theme" type="button" aria-label="Switch to light theme">
@@ -294,6 +359,10 @@ html.anim .controls{position:absolute;padding:0;left:calc(var(--inset) + 1.8vw);
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
         </button>
       </div>
+    </div>
+    <p class="coords">Thiruvananthapuram, Kerala · 8.52° N, 76.94° E</p>
+    <div class="pointer-needle" aria-hidden="true">
+      <svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="17"/><path class="n" d="M19 6.5 23 19h-8Z"/><path class="s" d="M19 31.5 15 19h8Z"/></svg>
     </div>
   </div>
 </section>
@@ -325,7 +394,7 @@ const MAX_POINTS = 48000;
 const hero = $('.hero'), frame = $('.frame'), bar = $('.bar'), brand = $('.brand'), mark = $('#mark');
 const controls = $('.controls'), chapters = $$('.chapter'), tabs = $$('.tabs a'), tabDot = $('.tab-dot');
 const hint = $('.hint'), nextLink = $('.next'), mouseIcon = $('.mouse'), wheel = $('.mouse i');
-const fill = $('.fill'), progressBar = $('.progress'), progressDots = $$('.progress i');
+const fill = $('.fill'), ship = $('.ship'), progressBar = $('.progress'), progressDots = $$('.progress i');
 const lockRing = $('.lock-ring'), lockLabel = $('[data-lock-label]'), lockNum = $('[data-hdg="lock"]'), scanNum = $('[data-hdg="scan"]');
 const fallback = $('.fallback'), groundCanvas = $('#ground'), pointCanvas = $('#points');
 const motionBtn = $('#motion'), themeBtn = $('#theme');
@@ -342,31 +411,44 @@ const L = { w: 1, h: 1, dpr: 1, cx: 0, cy: 0, R: 100, dx: 0, dy: 0, dr: 14, floo
             portrait: false, count: MAX_POINTS, maskAxis: 0, mask0: 0, mask1: 1 };
 const dirty = () => { live.dirty = true; };
 
-const THEMES = {
-  dark: {
-    composite: 'lighter', light: 0,
-    c0: [.015, .13, 1], c1: [.22, .83, 1], gold: [1, .7, .24], goldFrom: .25,
-    aura: [[0, '#00124835'], [.5, '#002bb536'], [.63, '#003cde40'], [.74, '#003aca19'], [1, '#0018ba00']],
-    spill: [[0, '#073ff740'], [1, '#001df500']],
-    floor: [[0, '#007dff7d'], [.23, '#005afa55'], [.62, '#003fd626'], [1, '#092bbc00']],
-    core: [[0, '#3096ffab'], [.4, '#0066ff5e'], [1, '#0858ff00']],
-    tide: [[0, '#01289278'], [1, '#01166000']],
-    contour: '#0062ff', contourGlow: '#236cff',
-    ring: ['#2b75ffbb', '#1e5cd65e'], arc: ['#8bd2ff', '#2677ff']
-  },
-  light: {
-    composite: 'source-over', light: 1,
-    c0: [.04, .13, .56], c1: [.03, .45, .86], gold: [.8, .47, 0], goldFrom: .12,
-    aura: [[0, '#5b8cff00'], [.55, '#5b8cff1f'], [.74, '#5b8cff10'], [1, '#5b8cff00']],
-    spill: [[0, '#7aa6ff24'], [1, '#7aa6ff00']],
-    floor: [[0, '#3d7bff33'], [.3, '#3d7bff22'], [1, '#3d7bff00']],
-    core: [[0, '#2f6df04d'], [1, '#2f6df000']],
-    tide: [[0, '#4f86ff2e'], [1, '#4f86ff00']],
-    contour: '#1f6cf0', contourGlow: '#6da0ff',
-    ring: ['#1d5fd980', '#1d5fd93d'], arc: ['#0b43b8', '#2f7bff']
-  }
+/* ---------------------------------------------------------------- colour */
+/* The palette lives in the CSS custom properties (OKLCH). The canvases read it from there,
+   so each colour is written down once. */
+const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+const rgb = name => {
+  probe.clearRect(0, 0, 1, 1);
+  probe.fillStyle = getComputedStyle(root).getPropertyValue(name).trim();
+  probe.fillRect(0, 0, 1, 1);
+  return Array.from(probe.getImageData(0, 0, 1, 1).data.slice(0, 3));
 };
-let theme = THEMES.dark;
+function readTheme(light) {
+  const tone = Object.fromEntries(['accent', 'blue-1', 'blue-2', 'blue-3', 'spark', 'nav', 'gold', 'glow-bright', 'glow', 'glow-deep',
+    'field-deep', 'field-bright', 'field-gold'].map(name => [name, rgb('--' + name)]));
+  const ink = (name, alpha = 1) => `rgba(${tone[name]},${alpha})`;
+  const stops = (...list) => list.map(([at, name, alpha]) => [at, ink(name, alpha)]);
+  const unit = name => tone[name].map(v => v / 255);
+  return {
+    light: light ? 1 : 0,
+    composite: light ? 'source-over' : 'lighter',
+    goldFrom: light ? .12 : .25,                      // which needle points turn brass on lock
+    c0: unit('field-deep'), c1: unit('field-bright'), gold: unit('field-gold'),
+    aura: light ? stops([0, 'glow-bright', 0], [.55, 'glow-bright', .12], [.74, 'glow-bright', .06], [1, 'glow-bright', 0])
+                : stops([0, 'glow-deep', .21], [.5, 'glow', .21], [.63, 'glow', .25], [.74, 'glow', .1], [1, 'glow-deep', 0]),
+    spill: light ? stops([0, 'glow-bright', .14], [1, 'glow-bright', 0]) : stops([0, 'glow', .25], [1, 'glow-deep', 0]),
+    floor: light ? stops([0, 'glow', .2], [.3, 'glow', .13], [1, 'glow', 0])
+                 : stops([0, 'glow-bright', .49], [.23, 'glow', .33], [.62, 'glow', .15], [1, 'glow-deep', 0]),
+    core: light ? stops([0, 'blue-3', .3], [1, 'blue-3', 0]) : stops([0, 'glow-bright', .67], [.4, 'glow', .37], [1, 'glow', 0]),
+    tide: stops([0, 'glow-deep', light ? .18 : .47], [1, 'glow-deep', 0]),
+    contour: ink(light ? 'blue-3' : 'glow'), contourGlow: ink('glow-bright'),
+    ring: light ? [ink('blue-2', .5), ink('blue-2', .24)] : [ink('accent', .73), ink('blue-3', .37)],
+    arc: light ? [ink('blue-1'), ink('blue-3')] : [ink('spark'), ink('blue-3')],
+    // the bearing dial around the compass
+    tick: ink('nav', light ? .45 : .36), tickMajor: ink('nav', light ? .72 : .66), tickCardinal: ink('blue-1', .95),
+    label: ink('nav', .9), brass: ink('gold'), bug: ink(light ? 'blue-3' : 'spark'), scan: tone.accent,
+    letters: ['blue-1', 'blue-2', 'blue-3'].map(name => `rgb(${tone[name]})`)   // split headline letters
+  };
+}
+let theme = readTheme(root.dataset.mode === 'light');
 
 /* ---------------------------------------------------------------- odometers */
 function odometer(el, max) {
@@ -702,6 +784,106 @@ function drawGround() {
   });
   g.restore();
   if (sea > 0) { g.globalAlpha = sea; haze(w * .5, h * .83, w * .84, h * .43, theme.tide); g.globalAlpha = 1; }
+  drawDial();
+}
+
+/* ---------------------------------------------------------------- bearing dial (2D canvas) */
+/* A compass rose around the points. It draws itself clockwise from north, sweeps while the points are
+   still loose, carries a marker that follows the needle, then measures the bearing in brass on lock. */
+const CARDINALS = ['N', 'E', 'S', 'W'];
+const angleOf = deg => (deg - 90) * Math.PI / 180;               // compass bearing to canvas angle
+const polar = (deg, r) => [Math.cos(angleOf(deg)) * r, Math.sin(angleOf(deg)) * r];
+const dialFont = (weight, size) => `${weight} ${size}px "DM Sans", system-ui, sans-serif`;
+function ticks(sweep, step, skip, r0, r1, style, width) {
+  g.beginPath();
+  for (let d = 0; d < sweep; d += step) {
+    if (skip && d % skip === 0) continue;                        // a longer tick goes here
+    g.moveTo(...polar(d, r0));
+    g.lineTo(...polar(d, r1));
+  }
+  g.strokeStyle = style;
+  g.lineWidth = width;
+  g.stroke();
+}
+function drawDial() {
+  const { cx, cy, R, portrait } = L;
+  const { form, dock, intro, needle } = state;
+  const reveal = clamp01((intro - .2) / .75);
+  const alpha = reveal * clamp01(1 - dock * 2.6);
+  if (alpha <= .002) return;
+  const sweep = 360 * reveal, lock = live.lock, r0 = R * 1.08;
+  g.save();
+  g.translate(cx, cy);
+  g.globalAlpha = alpha * (.8 + .2 * form);
+  ticks(sweep, 2, 10, r0, r0 + R * .022, theme.tick, 1);
+  ticks(sweep, 10, 90, r0, r0 + R * .048, theme.tickMajor, 1.2);
+  ticks(sweep, 90, 0, r0 - R * .012, r0 + R * .066, theme.tickCardinal, 1.6);
+
+  if (R > 80) {                                                  // small dials keep the ticks only
+    const size = Math.max(9, Math.min(13, R * .05));
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    for (let d = 0; d < sweep; d += portrait || R < 150 ? 90 : 30) {
+      if (d === BEARING && lock > .02) continue;                 // the lock reading takes this spot
+      const cardinal = d % 90 === 0;
+      g.font = dialFont(cardinal ? 700 : 500, cardinal ? size * 1.15 : size);
+      g.fillStyle = d === 0 ? theme.brass : cardinal ? theme.tickCardinal : theme.label;
+      g.fillText(cardinal ? CARDINALS[d / 90] : String(d).padStart(3, '0'), ...polar(d, r0 + R * .135));
+    }
+  }
+
+  // while scanning: a sweep that turns with the "scanning" readout
+  const scan = alpha * clamp01(1 - form * 2.4);
+  if (scan > .01) {
+    const head = live.spin * 150;
+    g.globalAlpha = scan;
+    g.lineWidth = R * .07;
+    for (let i = 0; i < 12; i++) {
+      g.beginPath();
+      g.arc(0, 0, r0 - R * .05, angleOf(head - (i + 1) * 4), angleOf(head - i * 4));
+      g.strokeStyle = `rgba(${theme.scan},${(.3 * (1 - i / 12)).toFixed(3)})`;
+      g.stroke();
+    }
+    g.beginPath();
+    g.moveTo(...polar(head, r0 - R * .095));
+    g.lineTo(...polar(head, r0 + R * .066));
+    g.strokeStyle = theme.bug;
+    g.lineWidth = 1.5;
+    g.stroke();
+  }
+
+  // the marker that follows the needle round
+  const bug = alpha * clamp01((form - .25) / .4);
+  if (bug > .01) {
+    g.globalAlpha = bug;
+    g.beginPath();
+    g.moveTo(...polar(needle, r0 - R * .004));
+    g.lineTo(...polar(needle - 2.4, r0 - R * .066));
+    g.lineTo(...polar(needle + 2.4, r0 - R * .066));
+    g.closePath();
+    g.fillStyle = lock > .5 ? theme.brass : theme.bug;
+    g.fill();
+  }
+
+  // locked: measure the bearing from north
+  if (lock > .001) {
+    g.globalAlpha = alpha;
+    g.beginPath();
+    g.arc(0, 0, r0, angleOf(0), angleOf(BEARING * lock));
+    g.strokeStyle = theme.brass;
+    g.lineWidth = 2.5;
+    g.stroke();
+    if (R > 80) {
+      g.globalAlpha = alpha * lock;
+      g.font = dialFont(700, Math.max(10, Math.min(16, R * .064)));
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      g.fillStyle = theme.brass;
+      const [x, y] = polar(BEARING, r0 + R * .11);
+      g.fillText(heading(BEARING), x - 2, y - 3);
+    }
+  }
+  g.restore();
 }
 
 /* ---------------------------------------------------------------- layout and render */
@@ -721,20 +903,21 @@ function measure() {
     // the field takes whatever room the copy leaves, so the two never collide
     const textBottom = Math.max(bottom(chapters[0]), bottom(chapters[1]));
     const room = Math.max(130, controls.offsetTop - textBottom);
-    L.R = Math.min(L.w * .36, room / 2.5);
+    L.R = Math.min(L.w * .31, room / 2.75);                    // the dial reaches 1.3 radii from the centre
     L.cx = L.w * .5;
-    L.cy = textBottom + L.R * 1.06 + Math.max(0, room - L.R * 2.55) * .45;
+    L.cy = textBottom + L.R * 1.33 + Math.max(0, room - L.R * 2.75) * .45;
     L.maskAxis = 1; L.mask0 = textBottom - L.h * .03; L.mask1 = textBottom + L.h * .05;
     L.waveY = Math.max(L.h * .8, nexusBottom + 36);
   } else {
     L.cx = L.w * .715;
     L.cy = L.h * .5;
-    L.R = Math.min(L.w * .17, L.h * .27);
+    L.R = Math.min(L.w * .162, L.h * .255);
     L.maskAxis = 0; L.mask0 = L.w * .39; L.mask1 = L.w * .52;
     L.waveY = Math.max(L.h * .78, nexusBottom + 30);
   }
   L.seaTop = nexusBottom + 10;
-  L.floorY = L.cy + L.R * 1.14;
+  // the floor sits under the dial, but stays clear of the controls on short screens
+  L.floorY = Math.min(L.cy + L.R * 1.3, L.portrait ? controls.offsetTop - L.R * .34 : L.h);
   L.count = L.portrait || L.h < 560 ? 32000 : MAX_POINTS;
   L.dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(4.4e6 / (L.w * L.h)));
 
@@ -821,6 +1004,7 @@ function setLocked(on) {
 }
 function syncUI(p) {
   fill.style.transform = `scaleX(${p})`;
+  ship.style.left = `${(p * 100).toFixed(2)}%`;
   progressBar.setAttribute('aria-valuenow', Math.round(p * 100));
   progressDots[1].classList.toggle('lit', p > .49);
   progressDots[2].classList.toggle('lit', p > .99);
@@ -831,8 +1015,7 @@ function syncUI(p) {
 
 /* ---------------------------------------------------------------- the story */
 function paintGradient() {
-  const style = getComputedStyle(root);
-  const mix = gsap.utils.interpolate(['--blue-1', '--blue-2', '--blue-3'].map(name => style.getPropertyValue(name).trim()));
+  const mix = gsap.utils.interpolate(theme.letters);
   $$('.line-glow').forEach(line => {
     const chars = $$('.ch', line);
     if (!chars.length) return;
@@ -867,7 +1050,8 @@ function fullMotion() {
     .fromTo(signal.lede, hazy, { ...sharp, duration: .9, stagger: .018, clearProps: 'filter' }, .8)
     .from(signal.qa('.stat'), { autoAlpha: 0, y: 16, duration: .8, stagger: .1 }, 1.05)
     .to(state, { countRatio: 1, duration: 1.8, ease: 'power3.out' }, 1.05)
-    .from(controls, { autoAlpha: 0, duration: .8 }, 1.1);
+    .from(controls, { autoAlpha: 0, duration: .8 }, 1.1)
+    .from($('.coords'), { autoAlpha: 0, duration: 1 }, 1.3);
 
   /* Scroll: one scrubbed timeline, 0 to 1, with a label per chapter. */
   const tl = gsap.timeline({
@@ -964,9 +1148,9 @@ motionBtn.addEventListener('click', () => { live.paused = !live.paused; updateMo
 function setTheme(mode) {
   if (mode === 'light') root.dataset.mode = 'light';
   else delete root.dataset.mode;
-  theme = THEMES[mode];
+  theme = readTheme(mode === 'light');
   themeBtn.setAttribute('aria-label', `Switch to ${mode === 'light' ? 'dark' : 'light'} theme`);
-  $('meta[name="theme-color"]').content = mode === 'light' ? '#dfe7f5' : '#02040b';
+  $('meta[name="theme-color"]').content = `rgb(${rgb('--bg')})`;
   paintGradient();
   dirty();
 }
@@ -1012,6 +1196,34 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   });
 }
 
+/* A small compass rides beside a mouse pointer and points at the next step:
+   the scroll link first, the main action on the last chapter. */
+const buddy = $('.pointer-needle');
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const toX = gsap.quickTo(buddy, 'x', { duration: .35, ease: 'power3' });
+  const toY = gsap.quickTo(buddy, 'y', { duration: .35, ease: 'power3' });
+  const turn = gsap.quickTo($('svg', buddy), 'rotation', { duration: .5, ease: 'power3' });
+  const goalLink = $('.cta-wrap a');
+  let angle = 0, riding = false;
+  const ride = on => {
+    if (on === riding) return;
+    riding = on;
+    gsap.to(buddy, { autoAlpha: on ? 1 : 0, scale: on ? 1 : .6, duration: .25, overwrite: 'auto' });
+  };
+  hero.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || reduceQuery.matches || e.target.closest('a, button')) return ride(false);
+    const box = frame.getBoundingClientRect();
+    const x = e.clientX - box.left + 30, y = e.clientY - box.top + 30;
+    if (riding) { toX(x); toY(y); } else { toX(x, x); toY(y, y); }
+    const goal = (live.chapter === 2 ? goalLink : nextLink).getBoundingClientRect();
+    const bearing = Math.atan2(goal.left + goal.width / 2 - e.clientX, e.clientY - goal.top - goal.height / 2) * 180 / Math.PI;
+    angle += ((bearing - angle) % 360 + 540) % 360 - 180;          // turn the short way round
+    turn(angle);
+    ride(true);
+  });
+  hero.addEventListener('pointerleave', () => ride(false));
+}
+
 /* ---------------------------------------------------------------- boot */
 function boot() {
   try {
@@ -1032,7 +1244,8 @@ function boot() {
   }
 }
 // split text only after the web font is in, so letters are measured correctly
-const fonts = document.fonts.ready;
+const fonts = Promise.all(['400 1em "DM Sans"', 'italic 400 1em "Instrument Serif"'].map(font => document.fonts.load(font)))
+  .then(() => document.fonts.ready).catch(() => {});
 Promise.race([fonts, new Promise(resolve => setTimeout(resolve, 1500))]).then(() => {
   boot();
   fonts.then(() => ScrollTrigger.refresh());   // re-measure if the font arrived after the timeout
