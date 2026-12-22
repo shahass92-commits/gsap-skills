@@ -1,0 +1,28 @@
+---
+import type { Service } from "../data/services";
+import LayeredText from "./LayeredText.astro";
+interface Props {
+  service: Service;
+}
+const { service: s } = Astro.props;
+---
+
+<section class:list={["station feature", s.id]} id={s.id} data-station={s.id} aria-labelledby={`${s.id}-t`}>
+  <div class="layer front stick">
+    <div class="copy">
+      <p class="kick"><span>{s.n}</span></p>
+      <LayeredText id={`${s.id}-t`} text={s.title ?? s.name} />
+      <p class="lead">{s.lead}</p>
+    </div>
+    <dl class="glass lit panel list">
+      {
+        s.items.map((it) => (
+          <div>
+            <dt>{it.name}</dt>
+            <dd>{it.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

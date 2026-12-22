@@ -1,0 +1,39 @@
+---
+import { services, site } from "../data/services";
+import LayeredText from "./LayeredText.astro";
+const href = (id: string, f: boolean) => (f ? `#${id}` : `#service-${id}`);
+const year = new Date().getFullYear();
+---
+
+<section class="station contact" id="contact" data-station="contact" aria-labelledby="contact-t">
+  <div class="layer front">
+    <div class="contact-head">
+      <LayeredText id="contact-t" text="Tell us what you want to build" />
+      <p class="lead">A few lines are enough: what it should do, who will use it and when you need it.</p>
+      <div class="row">
+        <a class="btn btn-solid btn-lg" href={`mailto:${site.email}?subject=New%20project`}>Email {site.name}</a>
+        <button class="btn btn-glass btn-lg" type="button" data-copy={site.email}>
+          <span data-copy-label>{site.email}</span>
+        </button>
+      </div>
+      <p class="sr" role="status" data-copy-status></p>
+    </div>
+
+    <footer class="glass lit footer">
+      <div>
+        <strong>{site.name}</strong>
+        <p>{site.place}</p>
+      </div>
+      <ul>
+        {
+          services.map((s) => (
+            <li>
+              <a href={href(s.id, s.featured)}>{s.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="legal">© {year} {site.name}</p>
+    </footer>
+  </div>
+</section>

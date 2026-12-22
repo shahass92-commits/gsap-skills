@@ -1,0 +1,29 @@
+---
+/** The layered text scroll: each word is split across the canvas, front and back. */
+const words = [
+  { word: "Intelligence", line: "From autonomous AI agents" },
+  { word: "Design", line: "to immersive digital experiences." },
+  { word: "Engineering", line: "We design, build and deploy intelligent technology." },
+];
+---
+
+<section class="station words" data-station="words" aria-label="Intelligence, design, engineering">
+  <div class="layer back stick" aria-hidden="true">
+    {words.map((w) => <div class="word deep" data-word-back>{w.word}</div>)}
+    {words.map((w) => <div class="word solid" data-word-mid>{w.word}</div>)}
+  </div>
+  <div class="layer front stick">
+    {
+      words.map((w) => (
+        <div class="word-group" data-word-group>
+          <p class="word outline" data-word-front>
+            {w.word}
+          </p>
+          <p class="word-line" data-word-line>
+            {w.line}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+</section>

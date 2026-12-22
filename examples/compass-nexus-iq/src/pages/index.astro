@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import Frame from "../components/Frame.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import Words from "../components/Words.astro";
+import Orbit from "../components/Orbit.astro";
+import Agents from "../components/Agents.astro";
+import Feature from "../components/Feature.astro";
+import Shared from "../components/Shared.astro";
+import Contact from "../components/Contact.astro";
+import { featured, services, shared } from "../data/services";
+
+const [agents, ...rest] = featured;
+// What the scene names while the planet is open and while the agents are linked.
+const parts = ["Surface", "Mesh", "Mantle", "Core"];
+const roles = ["Planner", "Researcher", "Builder", "Reviewer"];
+---
+
+<Base>
+  <div class="sky-bg" aria-hidden="true"><i></i><i></i></div>
+  <canvas id="space" aria-hidden="true"></canvas>
+  <Frame />
+  <Nav />
+
+  <main id="main" tabindex="-1">
+    <Hero />
+    <Words />
+    <Orbit services={services} />
+    <Agents service={agents} />
+    {rest.map((s) => <Feature service={s} />)}
+    <Shared services={shared} />
+    <Contact />
+  </main>
+
+  <div class="scene-labels" aria-hidden="true">
+    {roles.map((r, i) => <span data-anchor={`agent:${i}`}>{r}</span>)}
+    {parts.map((p) => <span data-anchor={`part:${p.toLowerCase()}`}>{p}</span>)}
+  </div>
+
+  <script>
+    import "../scripts/main";
+  </script>
+</Base>

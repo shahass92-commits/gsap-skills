@@ -1,0 +1,47 @@
+---
+import "@fontsource-variable/mona-sans/wdth.css";
+import "../styles/global.css";
+import { site } from "../data/services";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="en" data-sky="day">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${base}favicon-32.png`} />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+    <script is:inline>
+      // Runs before first paint so the chosen sky never flashes.
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        root.classList.add(still ? "still" : "motion");
+        // If the main script never arrives, stop hiding what it would reveal.
+        setTimeout(function () {
+          if (!("ready" in root.dataset)) root.classList.replace("motion", "still");
+        }, 4000);
+        try {
+          var forced = new URLSearchParams(location.search).get("sky");
+          var saved = forced || localStorage.getItem("cniq-sky");
+          if (saved === "day" || saved === "night") root.dataset.sky = saved;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

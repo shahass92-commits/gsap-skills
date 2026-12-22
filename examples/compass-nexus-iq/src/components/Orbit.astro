@@ -1,0 +1,54 @@
+---
+import type { Service } from "../data/services";
+import LayeredText from "./LayeredText.astro";
+/**
+ * All eight services on one arc. Scroll carries each tile through the clear
+ * glass phone, which opens that service while its tile is inside.
+ */
+interface Props {
+  services: Service[];
+}
+const { services } = Astro.props;
+const href = (s: Service) => (s.featured ? `#${s.id}` : `#service-${s.id}`);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<section class="station orbit" id="services" data-station="orbit" aria-labelledby="orbit-t">
+  <div class="layer front stick">
+    <LayeredText id="orbit-t" text="Eight disciplines, one orbit" />
+    <div class="orbit-stage" data-orbit style={`--count:${services.length}`}>
+      <div class="handset" aria-hidden="true">
+        <div class="handset-screen">
+          <div class="handset-bar"><img src={`${base}logo.webp`} width="22" height="22" alt="" />Nexus iQ</div>
+          <div class="handset-pages">
+            {
+              services.map((s, i) => (
+                <div class="page" data-orbit-page data-on={i === 0 ? "" : undefined}>
+                  <strong>{s.name}</strong>
+                  <ul>
+                    {s.items.map((it) => (
+                      <li>{it.name}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+      <ul class="arc" data-arc>
+        {
+          services.map((s, i) => (
+            <li style={`--i:${i}`} data-tile>
+              <a class="tile" data-tone={s.id} href={href(s)}>
+                <i aria-hidden="true" />
+                <span>{s.short}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="handset-glass" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>

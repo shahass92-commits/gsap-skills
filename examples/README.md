@@ -27,3 +27,10 @@ These examples are intended as reference implementations for AI agents and for q
 - **examples/nuxt/** — Nuxt 4 with GSAP re-usable composable.
 - From repo root: `cd examples/nuxt && npm install && npm run dev`.
 - Patterns: GSAP as reusable composable (`useGSAP.ts`), for gsap access, lazy-loading plugins, `gsap.context(() => {}, scope)` cleanup.
+
+## Astro + Three.js (Compass Nexus iQ landing page)
+
+- **examples/compass-nexus-iq/** — Astro 6.3 static page + GSAP 3.15 + Three.js.
+- From repo root: `cd examples/compass-nexus-iq && npm install && npm run dev`.
+- Edit services, text and contact details in `src/data/services.ts`; navigation, sections and footer follow from it.
+- Patterns: `SplitText` with `mask` and `autoSplit`, one word scrubbed on three depths around a transparent canvas, ScrollTrigger progress written to plain state that the render loop reads, `gsap.matchMedia()` for pinned, flowing and reduced-motion layouts.
