@@ -27,3 +27,9 @@ These examples are intended as reference implementations for AI agents and for q
 - **examples/nuxt/** — Nuxt 4 with GSAP re-usable composable.
 - From repo root: `cd examples/nuxt && npm install && npm run dev`.
 - Patterns: GSAP as reusable composable (`useGSAP.ts`), for gsap access, lazy-loading plugins, `gsap.context(() => {}, scope)` cleanup.
+
+## Scroll hero (HTML, single file)
+
+- **examples/scroll-hero/** — a fuller showcase: a pinned, scroll-scrubbed hero with a WebGL point field.
+- Open with any static server (e.g. `npx serve examples/scroll-hero` from repo root). GSAP loads from CDN.
+- Patterns: one ScrollTrigger timeline with pin, scrub and label snapping; SplitText, ScrambleText and ScrollTo; `quickSetter` counters; `gsap.matchMedia()` for reduced motion. See its [README](scroll-hero/README.md).

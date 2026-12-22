@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compass Nexus iQ hero</title>
+<meta name="claude:search" content="A scroll-driven hero section for Compass Nexus iQ. Scrolling gathers a glowing sphere of points into a compass needle that locks onto a bearing, docks into the logo and flows into a wave under a call to action. Built with GSAP ScrollTrigger, animated lettering and rolling counters, in dark and light themes.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="We build AI agents and digital experiences that turn complex data into clear decisions.">
+<meta name="theme-color" content="#02040b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap">
+<style>
+/* Layout: one pinned, rounded frame. Copy column left, point field right (stacked on portrait).
+   Three chapters share one grid cell and ScrollTrigger scrubs between them. */
+:root{
+  color-scheme:dark;
+  --bg:#02040b;--frame-a:#070b14;--frame-b:#010309;--nebula:#031028;
+  --ink:#f7f9ff;--muted:#adb9ce;--nav:#aab3c4;
+  --blue-1:#c3e4ff;--blue-2:#76b6ff;--blue-3:#377dff;--accent:#5da7ff;
+  --gold:#f2c46d;
+  --hairline:rgba(173,199,255,.17);--glass:rgba(12,18,34,.42);--glass-solid:#0b1222;--rim:rgba(238,247,255,.26);
+  --edge:clamp(8px,1.1vw,24px);--inset:clamp(24px,5vw,98px);--round:clamp(24px,2.4vw,54px);
+  --bar-top:clamp(16px,3.6vh,48px);--bar-h:clamp(58px,8vh,76px);
+  --font:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+:root[data-mode="light"]{
+  color-scheme:light;
+  --bg:#dfe7f5;--frame-a:#fbfcff;--frame-b:#eaf0fa;--nebula:#cfe0ff;
+  --ink:#0b1530;--muted:#3f4d69;--nav:#47567a;
+  --blue-1:#0a3a9c;--blue-2:#1253c9;--blue-3:#1f6cf0;--accent:#1f6cf0;
+  --gold:#8a5a00;
+  --hairline:rgba(20,50,120,.16);--glass:rgba(255,255,255,.6);--glass-solid:#f5f8fe;--rim:rgba(255,255,255,.9);
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scrollbar-color:rgba(93,143,240,.45) var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--font);-webkit-font-smoothing:antialiased}
+a,button{font:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #75baff;outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- frame and field ---------- */
+.hero{position:relative}
+.frame{position:relative;margin:var(--edge);border-radius:var(--round);overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse at 75% 32%,var(--nebula),transparent 48%),linear-gradient(127deg,var(--frame-a),var(--frame-b) 55%)}
+.frame::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;
+  box-shadow:inset 0 1px 1px var(--rim),inset 0 0 0 1px var(--hairline),inset 0 0 28px rgba(118,166,255,.07)}
+html.anim .hero{height:100vh;height:100svh;min-height:340px;overflow:hidden}
+html.anim .frame{position:absolute;inset:var(--edge);margin:0;
+  left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right))}
+.field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fallback{position:absolute;display:none;pointer-events:none;filter:drop-shadow(0 0 18px #2171ff)}
+.no-webgl .fallback{display:block}
+.no-webgl .pts{display:none}
+.lock-ring{position:absolute;z-index:1;border-radius:50%;border:1.5px solid var(--gold);pointer-events:none;visibility:hidden;opacity:0;
+  box-shadow:0 0 28px rgba(242,196,109,.45),inset 0 0 28px rgba(242,196,109,.2)}
+
+/* ---------- header ---------- */
+.bar{position:absolute;z-index:4;left:var(--inset);right:var(--inset);top:max(var(--bar-top),env(safe-area-inset-top));height:var(--bar-h);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 10px 0 20px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--hairline);box-shadow:0 12px 30px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.1);
+  backdrop-filter:blur(22px) saturate(1.45);-webkit-backdrop-filter:blur(22px) saturate(1.45)}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.bar{background:var(--glass-solid)}}
+.brand{display:flex;align-items:center;gap:11px;color:inherit;text-decoration:none;white-space:nowrap;
+  font-size:clamp(1rem,1.45vw,1.3rem);font-weight:700;letter-spacing:-.035em}
+.brand b{color:var(--accent)}
+#mark{width:clamp(30px,2.8vw,42px);aspect-ratio:1;overflow:visible;filter:drop-shadow(0 0 5px #2171ff)}
+:root[data-mode="light"] #mark{filter:none}
+:root[data-mode="light"] #mark circle{stroke:#1f6cf0}
+:root[data-mode="light"] #mark path{stroke:#0a3a9c}
+.tabs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:clamp(20px,3vw,56px)}
+.tabs a{position:relative;padding:10px 0;color:var(--nav);font-size:.94rem;text-decoration:none;transition:color .2s}
+.tabs a:hover,.tabs a[aria-current]{color:var(--ink)}
+.tab-dot{position:absolute;left:0;top:50%;width:6px;height:6px;margin:-3px 0 0 -13px;border-radius:50%;background:var(--accent);box-shadow:0 0 9px 2px rgba(26,120,255,.85)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 1.45rem;border-radius:999px;
+  font-size:.9rem;font-weight:700;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;color:#0c1527;
+  background:linear-gradient(169deg,#fff,#dce8ff);box-shadow:0 0 16px rgba(103,153,255,.25),inset 0 1px #fff;transition:box-shadow .2s}
+.pill:hover{box-shadow:0 0 30px rgba(67,124,255,.5),inset 0 1px #fff}
+:root[data-mode="light"] .bar .pill{background:#0b1530;color:#fff;box-shadow:0 6px 18px rgba(11,21,48,.2)}
+.pill-gold{background:linear-gradient(169deg,#ffe9b8,#efba55);box-shadow:0 0 24px rgba(242,196,109,.3),inset 0 1px rgba(255,255,255,.55)}
+.pill-gold:hover{box-shadow:0 0 34px rgba(242,196,109,.55),inset 0 1px rgba(255,255,255,.55)}
+.pill svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- chapters ---------- */
+.story{position:relative;z-index:2;display:flex;flex-direction:column;gap:72px;padding:calc(var(--bar-top) + var(--bar-h) + 72px) calc(var(--inset) + 1.8vw) 72px}
+html.anim .story{position:absolute;inset:0;display:grid;grid-template:100%/100%;align-items:center;gap:0;pointer-events:none;
+  padding:calc(var(--bar-top) + var(--bar-h)) calc(var(--inset) + 1.8vw) clamp(70px,11vh,108px)}
+html.anim:not(.ready) :is(.chapter,.bar,.controls){visibility:hidden}
+html:not(.anim) .readout,html:not(.anim) .controls{display:none}
+.chapter{grid-area:1/1;justify-self:start;min-width:0;max-width:min(46vw,720px)}
+.chapter a{pointer-events:auto}
+#nexus{justify-self:center;max-width:800px;text-align:center}
+.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 clamp(14px,2.8vh,32px);color:var(--blue-1);
+  font-size:.76rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+.eyebrow i{position:relative;flex:none;width:32px;height:1px;background:var(--accent);box-shadow:0 0 7px #2370ff}
+.eyebrow i::after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;border-radius:50%;background:#9ddcff;box-shadow:0 0 9px 2px #2479ff}
+#nexus .eyebrow{justify-content:center}
+:root[data-mode="light"] .eyebrow i,:root[data-mode="light"] .eyebrow i::after{box-shadow:none;background:var(--accent)}
+.headline{margin:0 0 0 -.04em;font-weight:400;font-size:clamp(2.9rem,min(7vw,12vh),7rem);line-height:1;letter-spacing:-.045em;
+  font-kerning:none;text-rendering:optimizeSpeed}
+/* each line is its own mask, so letters can rise into view */
+.line{display:block;white-space:nowrap;overflow:hidden;padding:.02em .08em .15em 0;margin-bottom:-.15em;perspective:700px}
+.line-glow{width:fit-content;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(110deg,var(--blue-1) 2%,var(--blue-2) 40%,var(--blue-3) 88%)}
+/* once split, the gradient is painted letter by letter instead (background-clip breaks on transformed children) */
+.line-glow.is-split{background-image:none;color:var(--blue-2)}
+#nexus .line-glow{margin-inline:auto}
+/* split pieces are spans, which ignore transforms while inline */
+.wd,.ch,.lw{display:inline-block}
+.ch{will-change:transform}
+.lede{margin:clamp(16px,3vh,34px) 0 0;max-width:27em;color:var(--muted);font-size:clamp(1rem,1.25vw,1.125rem);line-height:1.62}
+#nexus .lede{margin-inline:auto}
+
+/* ---------- number readouts ---------- */
+.readout{display:flex;flex-wrap:wrap;gap:16px clamp(22px,3vw,44px);margin:clamp(18px,3.4vh,38px) 0 0;padding:0;list-style:none}
+#nexus .readout{justify-content:center}
+.stat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-left:14px;border-left:1px solid var(--hairline);text-align:left}
+.num{display:flex;height:1em;font-size:clamp(1.5rem,min(2.4vw,4vh),2.2rem);font-weight:500;line-height:1;
+  font-variant-numeric:tabular-nums;transition:color .35s}
+.num.is-gold,.num.is-locked{color:var(--gold)}
+.label{color:var(--nav);font-size:.68rem;font-weight:500;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.od-col{display:block;width:.6em;height:1em;overflow:hidden}
+.od-strip{display:block}
+.od-strip i{display:block;height:1em;font-style:normal;line-height:1;text-align:center}
+.od-sep{display:block;width:.28em;text-align:center}
+.cta-wrap{margin-top:clamp(18px,3.4vh,34px)}
+
+/* ---------- bottom controls ---------- */
+.controls{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:0 calc(var(--inset) + 1.8vw) 24px}
+html.anim .controls{position:absolute;padding:0;left:calc(var(--inset) + 1.8vw);right:calc(var(--inset) + 1.8vw);bottom:max(clamp(14px,3.4vh,44px),env(safe-area-inset-bottom))}
+.next{justify-self:start;display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--muted);font-size:.9rem;text-decoration:none;white-space:nowrap}
+.next:hover{color:var(--ink)}
+.mouse{display:grid;justify-items:center;width:19px;height:29px;padding-top:5px;border:1.3px solid currentColor;border-radius:14px}
+.mouse i{width:3px;height:6px;border-radius:3px;background:var(--accent);box-shadow:0 0 6px #357aff}
+.progress{position:relative;width:min(26vw,370px);height:1px;background:var(--hairline)}
+.fill{position:absolute;inset:0;background:var(--accent);box-shadow:0 0 8px #276fff;transform:scaleX(0);transform-origin:left}
+.progress i{position:absolute;top:-2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#657188;transition:background .3s,box-shadow .3s}
+.progress i.lit{background:#b4e3ff;box-shadow:0 0 8px 2px #1a70ff}
+:root[data-mode="light"] .progress i.lit{background:#1253c9;box-shadow:0 0 8px 1px rgba(31,108,240,.6)}
+.tools{justify-self:end;display:flex;gap:8px}
+.tool{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--hairline);border-radius:50%;background:var(--glass);color:var(--ink);cursor:pointer}
+.tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tool .moon,:root[data-mode="light"] .tool .sun{display:none}
+:root[data-mode="light"] .tool .moon{display:block}
+
+/* ---------- responsive ---------- */
+@media (min-aspect-ratio:1/1) and (max-width:960px){.tabs{left:56%}.brand{gap:7px}.tabs a{font-size:.86rem}.bar{padding-left:14px}}
+@media (max-aspect-ratio:1/1){
+  :root{--inset:4vw;--edge:8px;--bar-top:12px;--bar-h:54px}
+  .bar{padding:0 5px 0 13px}
+  .brand{gap:7px;font-size:clamp(.86rem,3.9vw,1.15rem)}
+  #mark{width:28px}
+  .bar .pill{min-height:42px;padding:0 14px;font-size:.84rem}
+  .tabs{top:calc(100% + 6px);transform:translateX(-50%);gap:34px}
+  html.anim .story{align-items:start;padding:calc(var(--bar-top) + var(--bar-h) + clamp(40px,6.4vh,66px)) 4vw 0}
+  .chapter{justify-self:center;max-width:32em;text-align:center}
+  #nexus{align-self:center;margin-bottom:12vh}
+  .eyebrow{justify-content:center;margin-bottom:14px}
+  html.anim #signal .eyebrow,html.anim #direction .eyebrow{display:none}
+  .headline{font-size:clamp(2.45rem,min(13vw,7.2vh),5rem)}
+  .line-glow{margin-inline:auto}
+  .lede{margin:12px auto 0;max-width:23em;font-size:clamp(.96rem,2vw,1.1rem);line-height:1.46}
+  .readout{justify-content:center;gap:14px 24px;margin-top:16px}
+  .stat{align-items:center;padding:0;border:0;text-align:center}
+  .num{font-size:clamp(1.35rem,6.4vw,1.9rem)}
+  .label{font-size:.62rem}
+  html.anim .controls{left:calc(4vw + 6px);right:calc(4vw + 6px);bottom:max(12px,env(safe-area-inset-bottom));grid-template-columns:auto 1fr auto;gap:12px}
+  .progress{width:100%;max-width:110px;justify-self:center}
+}
+@media (max-aspect-ratio:1/1) and (max-height:700px){
+  .tabs{top:calc(100% + 1px)}
+  .tabs a{padding:8px 0}
+  html.anim .story{padding-top:calc(var(--bar-top) + var(--bar-h) + 46px)}
+  .headline{font-size:clamp(2.2rem,min(12vw,6.4vh),3.4rem)}
+  .lede{margin-top:8px;font-size:.9rem;line-height:1.38}
+  .readout{margin-top:10px}
+  .num{font-size:1.2rem}
+  .label{font-size:.57rem}
+  .cta-wrap{margin-top:12px}
+  #nexus{margin-bottom:8vh}
+}
+@media (max-width:380px){
+  .bar .pill{padding:0 11px}
+  .brand{font-size:.84rem}
+  .tool{width:38px;height:38px}
+  .next{gap:8px;font-size:.84rem}
+}
+@media (max-width:340px){
+  .readout{gap:10px 14px}
+  .label{letter-spacing:.07em}
+}
+@media (orientation:landscape) and (max-height:560px){
+  :root{--edge:6px;--inset:3vw;--bar-top:8px;--bar-h:44px}
+  .bar{padding-left:12px}
+  .brand{font-size:.88rem}
+  #mark{width:26px}
+  .bar .pill{min-height:34px;font-size:.8rem}
+  .tabs{gap:22px}
+  html.anim .story{padding:54px 4vw 42px}
+  .chapter{max-width:50vw}
+  .eyebrow{display:none}
+  .headline{font-size:min(6.4vw,12vh)}
+  .lede{margin-top:8px;font-size:.88rem;line-height:1.36}
+  .readout{margin-top:9px}
+  .num{font-size:1.1rem}
+  .stat{gap:5px}
+  .label{font-size:.55rem}
+  .cta-wrap{margin-top:9px}
+  .cta-wrap .pill{min-height:36px}
+  html.anim .controls{bottom:3px}
+  .next{min-height:36px}
+  .tool{width:34px;height:34px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>try{if(localStorage.getItem('cniq-theme')==='light')document.documentElement.dataset.mode='light'}catch(e){}document.documentElement.classList.add('anim')</script>
+</head>
+<body>
+<main>
+<section class="hero" aria-label="Compass Nexus iQ">
+  <div class="frame">
+    <canvas class="field" id="ground" aria-hidden="true"></canvas>
+    <svg class="fallback" viewBox="42 140 888 888" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="486" cy="584" r="416" stroke="#3f8bff" stroke-width="10"/>
+      <path d="M292 439 H689 Q725 439 701 476 L513 779 Q484 815 472 774 L446 600 L281 481 Q250 439 292 439 Z M446 600 L699 452" stroke="#7fc4ff" stroke-width="14"/>
+    </svg>
+    <canvas class="field" id="points" aria-hidden="true"></canvas>
+    <div class="lock-ring" aria-hidden="true"></div>
+
+    <header class="bar">
+      <a class="brand" href="#signal" aria-label="Compass Nexus iQ, back to the start">
+        <svg id="mark" viewBox="42 140 888 888" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="486" cy="584" r="416" stroke="#5b9eff" stroke-width="32"/>
+          <path d="M292 439 H689 Q725 439 701 476 L513 779 Q484 815 472 774 L446 600 L281 481 Q250 439 292 439 Z M446 600 L699 452" stroke="#bfe4ff" stroke-width="53"/>
+        </svg>
+        <span>Compass Nexus <b>iQ</b></span>
+      </a>
+      <nav class="tabs" aria-label="Chapters">
+        <span class="tab-dot" aria-hidden="true"></span>
+        <a href="#signal" aria-current="location">Signal</a>
+        <a href="#direction">Direction</a>
+        <a href="#nexus">Nexus</a>
+      </nav>
+      <a class="pill" href="https://cniq-intelligence-engineering.cniq-in.chatgpt.site/" data-magnetic>Explore work</a>
+    </header>
+
+    <div class="story">
+      <article class="chapter" id="signal" aria-label="Signal">
+        <p class="eyebrow"><i aria-hidden="true"></i><span class="eyebrow-text" data-text="AI &amp; Digital Engineering">AI &amp; Digital Engineering</span></p>
+        <h1 class="headline"><span class="line">Intelligence</span> <span class="line line-glow">in motion.</span></h1>
+        <p class="lede">We build AI agents and digital experiences that turn complex data into clear decisions.</p>
+        <ul class="readout">
+          <li class="stat pts"><span class="num" data-od="count" aria-hidden="true"></span><span class="label" aria-hidden="true">points of light</span><span class="sr" data-sr="points of light"></span></li>
+          <li class="stat"><span class="num" data-hdg="scan" aria-hidden="true">000°</span><span class="label" aria-hidden="true">scanning</span><span class="sr">searching for a heading</span></li>
+        </ul>
+      </article>
+
+      <article class="chapter" id="direction" aria-label="Direction">
+        <p class="eyebrow"><i aria-hidden="true"></i><span class="eyebrow-text" data-text="Our compass">Our compass</span></p>
+        <h2 class="headline"><span class="line">One clear</span> <span class="line line-glow">direction.</span></h2>
+        <p class="lede">Every point finds its place. Our compass brings intelligence, design and engineering together.</p>
+        <ul class="readout">
+          <li class="stat pts"><span class="num" data-od="aligned" aria-hidden="true"></span><span class="label" aria-hidden="true">points aligned</span><span class="sr" data-sr="points aligned"></span></li>
+          <li class="stat"><span class="num" data-hdg="lock" aria-hidden="true">000°</span><span class="label" data-lock-label aria-hidden="true">heading</span><span class="sr">heading 060 degrees, east-northeast</span></li>
+        </ul>
+      </article>
+
+      <article class="chapter" id="nexus" aria-label="Nexus">
+        <p class="eyebrow"><i aria-hidden="true"></i><span class="eyebrow-text" data-text="Compass Nexus iQ">Compass Nexus iQ</span></p>
+        <h2 class="headline"><span class="line">From signal</span> <span class="line line-glow">to action.</span></h2>
+        <p class="lede">Explore the systems we build, from custom AI agents to immersive 3D experiences.</p>
+        <ul class="readout">
+          <li class="stat pts"><span class="num" data-od="points" aria-hidden="true"></span><span class="label" aria-hidden="true">points of light</span><span class="sr" data-sr="points of light"></span></li>
+          <li class="stat"><span class="num" data-od="disc" aria-hidden="true"></span><span class="label" aria-hidden="true">disciplines</span><span class="sr">3 disciplines</span></li>
+          <li class="stat"><span class="num is-gold" data-od="dir" aria-hidden="true"></span><span class="label" aria-hidden="true">clear direction</span><span class="sr">1 clear direction</span></li>
+        </ul>
+        <div class="cta-wrap">
+          <a class="pill pill-gold" href="https://cniq-intelligence-engineering.cniq-in.chatgpt.site/" data-magnetic>Explore engineering <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="controls">
+      <a class="next" href="#direction"><span class="mouse" aria-hidden="true"><i></i></span><span class="hint">Scroll to explore</span></a>
+      <div class="progress" role="progressbar" aria-label="Story progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="fill"></div><i class="lit" style="left:0"></i><i style="left:50%"></i><i style="left:100%"></i>
+      </div>
+      <div class="tools">
+        <button class="tool" id="theme" type="button" aria-label="Switch to light theme">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+        </button>
+        <button class="tool" id="motion" type="button" aria-label="Pause ambient motion">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" integrity="sha384-wl5TeDVvOWt30Pbf8aSo2ZrzsOjddu3avOBvHe+p+OhJt9gP6w9YXmDkN5DK2/dF" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" integrity="sha384-SWJ0lLVRoipvHh59xj0pL7uC7Ih51F+5smaFtrG+2nr+TlDZU5SYJHmxfolbeNTr" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrambleTextPlugin.min.js" integrity="sha384-QQ7Drnaxr6AM+cySvZNVNIFsvXLGtDLoS5tlUIt2XvIwnqtBtuD7A2KwqlSAWMi1" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollToPlugin.min.js" integrity="sha384-veAUjjPpN+DmI16CXyo3Anb29Br9lR3S2f9R3OhNYpaCiUIRwgwiGcQsLT/YTs72" crossorigin="anonymous"></script>
+<script>
+(() => {
+'use strict';
+const root = document.documentElement;
+if (!window.gsap || !window.ScrollTrigger || !window.SplitText || !window.ScrambleTextPlugin || !window.ScrollToPlugin) {
+  root.classList.remove('anim');            // no GSAP: chapters stay stacked and readable
+  return;
+}
+gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin, ScrollToPlugin);
+ScrollTrigger.config({ ignoreMobileResize: true });
+
+const $ = (sel, el = document) => el.querySelector(sel);
+const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
+const clamp01 = gsap.utils.clamp(0, 1);
+
+const BEARING = 60;          // the logo's own flight line, (446,600) to (699,452), points 60° ENE
+const MAX_POINTS = 48000;
+
+const hero = $('.hero'), frame = $('.frame'), bar = $('.bar'), brand = $('.brand'), mark = $('#mark');
+const controls = $('.controls'), chapters = $$('.chapter'), tabs = $$('.tabs a'), tabDot = $('.tab-dot');
+const hint = $('.hint'), nextLink = $('.next'), mouseIcon = $('.mouse'), wheel = $('.mouse i');
+const fill = $('.fill'), progressBar = $('.progress'), progressDots = $$('.progress i');
+const lockRing = $('.lock-ring'), lockLabel = $('[data-lock-label]'), lockNum = $('[data-hdg="lock"]'), scanNum = $('[data-hdg="scan"]');
+const fallback = $('.fallback'), groundCanvas = $('#ground'), pointCanvas = $('#points');
+const motionBtn = $('#motion'), themeBtn = $('#theme');
+const reduceQuery = matchMedia('(prefers-reduced-motion: reduce)');
+const portraitQuery = matchMedia('(max-aspect-ratio: 1/1)');
+
+/* GSAP tweens these; the renderer only reads them. */
+const state = { intro: 1, form: 0, needle: -360, dock: 0, sea: 0, countRatio: 1, statRatio: 0, statDisc: 0, statDir: 0 };
+/* Frame-by-frame values. */
+const live = { paused: false, visible: true, dirty: true, time: 0, spin: 0, kick: 0, kickTarget: 0,
+               px: 0, py: 0, tx: 0, ty: 0, lock: 0, locked: false, chapter: -1 };
+/* Layout, measured in CSS pixels inside the frame. */
+const L = { w: 1, h: 1, dpr: 1, cx: 0, cy: 0, R: 100, dx: 0, dy: 0, dr: 14, floorY: 0, waveY: 0, seaTop: 0,
+            portrait: false, count: MAX_POINTS, maskAxis: 0, mask0: 0, mask1: 1 };
+const dirty = () => { live.dirty = true; };
+
+const THEMES = {
+  dark: {
+    composite: 'lighter', light: 0,
+    c0: [.015, .13, 1], c1: [.22, .83, 1], gold: [1, .7, .24], goldFrom: .25,
+    aura: [[0, '#00124835'], [.5, '#002bb536'], [.63, '#003cde40'], [.74, '#003aca19'], [1, '#0018ba00']],
+    spill: [[0, '#073ff740'], [1, '#001df500']],
+    floor: [[0, '#007dff7d'], [.23, '#005afa55'], [.62, '#003fd626'], [1, '#092bbc00']],
+    core: [[0, '#3096ffab'], [.4, '#0066ff5e'], [1, '#0858ff00']],
+    tide: [[0, '#01289278'], [1, '#01166000']],
+    contour: '#0062ff', contourGlow: '#236cff',
+    ring: ['#2b75ffbb', '#1e5cd65e'], arc: ['#8bd2ff', '#2677ff']
+  },
+  light: {
+    composite: 'source-over', light: 1,
+    c0: [.04, .13, .56], c1: [.03, .45, .86], gold: [.8, .47, 0], goldFrom: .12,
+    aura: [[0, '#5b8cff00'], [.55, '#5b8cff1f'], [.74, '#5b8cff10'], [1, '#5b8cff00']],
+    spill: [[0, '#7aa6ff24'], [1, '#7aa6ff00']],
+    floor: [[0, '#3d7bff33'], [.3, '#3d7bff22'], [1, '#3d7bff00']],
+    core: [[0, '#2f6df04d'], [1, '#2f6df000']],
+    tide: [[0, '#4f86ff2e'], [1, '#4f86ff00']],
+    contour: '#1f6cf0', contourGlow: '#6da0ff',
+    ring: ['#1d5fd980', '#1d5fd93d'], arc: ['#0b43b8', '#2f7bff']
+  }
+};
+let theme = THEMES.dark;
+
+/* ---------------------------------------------------------------- odometers */
+function odometer(el, max) {
+  el.textContent = '';
+  const cols = [];
+  for (let p = String(max).length - 1; p >= 0; p--) {
+    const col = document.createElement('span');
+    col.className = 'od-col';
+    const strip = document.createElement('span');
+    strip.className = 'od-strip';
+    strip.innerHTML = Array.from('01234567890', d => `<i>${d}</i>`).join('');
+    col.appendChild(strip);
+    el.appendChild(col);
+    let sep = null;
+    if (p && p % 3 === 0) {
+      sep = document.createElement('span');
+      sep.className = 'od-sep';
+      sep.textContent = ',';
+      el.appendChild(sep);
+    }
+    cols.push({ p, col, sep, roll: gsap.quickSetter(strip, 'yPercent') });
+  }
+  let last;
+  return value => {
+    if (value === last) return;
+    last = value;
+    for (const c of cols) {
+      const unit = 10 ** c.p;
+      // higher digits only roll while the digit below them is rolling over, like a mechanical counter
+      const pos = c.p === 0 ? value % 10 : Math.floor(value / unit) % 10 + Math.max(0, (value % unit) - (unit - 1));
+      c.roll(-pos * 100 / 11);
+      const shown = c.p === 0 || value >= unit;
+      c.col.style.display = shown ? '' : 'none';
+      if (c.sep) c.sep.style.display = shown ? '' : 'none';
+    }
+  };
+}
+const odo = {
+  count: odometer($('[data-od="count"]'), MAX_POINTS),
+  aligned: odometer($('[data-od="aligned"]'), MAX_POINTS),
+  points: odometer($('[data-od="points"]'), MAX_POINTS),
+  disc: odometer($('[data-od="disc"]'), 3),
+  dir: odometer($('[data-od="dir"]'), 1)
+};
+
+/* ---------------------------------------------------------------- point field (WebGL) */
+/* Every point's position is worked out in the vertex shader, so scrolling only changes uniforms. */
+const VERT = `
+attribute vec3 aSphere; attribute vec2 aMark; attribute vec4 aSeed; attribute vec3 aFlags;
+uniform vec2 uView, uCenter, uDockPos;
+uniform vec3 uMask, uC0, uC1, uGold;
+uniform float uDpr, uTime, uSpin, uTiltPointer, uRadius, uDockRadius, uForm, uDock, uSea, uIntro, uNeedle, uLock;
+uniform float uArc, uFloorY, uWaveY, uSeaTop, uPass, uSize, uGoldFrom;
+uniform mediump float uLight;
+varying vec3 vColor; varying float vEnergy;
+const float TAU = 6.2831853;
+
+void cull() { gl_Position = vec4(2.0, 2.0, 0.0, 1.0); gl_PointSize = 0.0; vColor = vec3(0.0); vEnergy = 0.0; }
+
+void main() {
+  float k = aSeed.x, s = aSeed.y, u = aSeed.z, b = aSeed.w;
+  float ring = aFlags.x, wide = aFlags.y, v = aFlags.z;
+  float t = uTime;
+
+  // 1. the sphere: turning, tilted, with ribbons around its middle and loose dust outside
+  float ca = cos(uSpin), sa = sin(uSpin);
+  float tilt = -.39 + .08 * sin(t * .32) + uTiltPointer;
+  float ct = cos(tilt), st = sin(tilt);
+  float a = aSphere.x, l = aSphere.y, c = aSphere.z;
+  float z = c * ca - a * sa;
+  float xx = a * ca + c * sa;
+  float yy = l + .035 * sin(5.0 * a + t * .65 + b * .12) + .025 * sin(t * .61 + 6.0 * c);
+  vec2 base = vec2(xx * ct - yy * st, xx * st + yy * ct);
+
+  // 2. the compass: each point has its own start time, so they "find their place" one by one
+  float mi = smoothstep(s * .55, s * .55 + .45, uForm);
+  float di = smoothstep(v * .2, v * .2 + .8, uDock);
+  float bend = 4.0 * mi * (1.0 - mi);
+  float theta = b + t * .38;
+  float spread = .06 + .25 * v;
+  vec2 mark = aMark;
+  if (ring < .5) { float cn = cos(uNeedle), sn = sin(uNeedle); mark = vec2(mark.x * cn - mark.y * sn, mark.x * sn + mark.y * cn); }
+  vec2 aim = mark + (.008 + .025 * wide) * (1.0 - di) * vec2(sin(theta), cos(theta));
+
+  // 3. docking into the header mark
+  vec2 center = mix(uCenter, uDockPos, di) + vec2(0.0, uArc * 4.0 * di * (1.0 - di));
+  float scale = mix(uRadius, uDockRadius, di);
+  vec2 pos = center + scale * (base * (1.0 - mi) + aim * mi + bend * vec2(cos(theta) * spread - base.y * .29, sin(theta) * spread + base.x * .29));
+  if (k > .83) pos += (1.0 - mi) * (1.0 - mi) * uRadius * .2 * vec2(cos(theta), sin(theta));
+
+  // intro: loose dust gathers into the sphere
+  float gi = smoothstep(v * .45, v * .45 + .55, uIntro);
+  vec2 dust = uView * .5 + uView * vec2(cos(b * 7.0), sin(b * 13.0)) * (.45 + .45 * s);
+  pos = mix(dust, pos, gi);
+
+  float depth = clamp(.5 + z * .5, 0.0, 1.0);
+  float wave = .55 + .45 * sin(5.0 * l + 4.0 * a + 3.0 * c + t * .61);
+  float surf = k < .25 ? 1.24 : (k > .83 ? .44 : 1.0);
+  float glint = pow(max(0.0, cos(u * TAU - t * 1.44)), 12.0);
+  float markLight = ring > .5 ? .46 + .61 * glint : .61 + .5 * glint;
+  float sphereLight = surf * (.12 + .65 * depth + .34 * wave);
+  float fade = 1.0 - smoothstep(.88, .995, di);
+  float sz = (.62 + s * s * 1.01 + depth * .32) * uSize * (1.0 - .34 * mi) * (1.0 - .46 * di);
+  if (k > .989) sz *= 1.0 + (1.0 - mi) * depth * 2.55;
+  float light = (.34 + .69 * s) * mix(sphereLight, markLight * (wide > .5 ? .34 : 1.0), mi) * fade * (.83 + .17 * sin(t * 1.2 + b));
+  float tone = clamp(mix(.04 + .61 * wave + .28 * s, ring > .5 ? .15 + .54 * glint : .31 + .49 * s, mi), 0.0, 1.0);
+
+  // keep loose points away from the copy
+  float along = uMask.x > .5 ? pos.y : pos.x;
+  light *= mix(smoothstep(uMask.y, uMask.z, along), 1.0, max(di, 1.0 - gi));
+
+  // 4. the mark pours into a wave under the call to action
+  float si = step(s, .8) * smoothstep(v * .4, v * .4 + .6, uSea);
+  if (si > 0.0) {
+    float q = v * 1.34 - .17;
+    float ang = u * 5.0 + q * 6.0 + t * .27;
+    vec2 wp = vec2(q * uView.x, uWaveY + uView.y * (.14 * (u - .5) + .065 * sin(ang) + .05 * cos(q * 8.0 - t * .31) + .022 * sin(4.0 * ang + u * 3.0) + .04 * (k - .5)));
+    pos = mix(pos, wp, si);
+    pos.y -= sin(si * 3.14159) * uView.y * .07 * (s - .4);
+    float seaLight = (.2 + 1.05 * s) * (.56 + .44 * cos(ang)) * (.7 + .3 * sin(3.0 * q + t * .5));
+    seaLight *= mix(.3, 1.0, smoothstep(uSeaTop - 40.0, uSeaTop + 30.0, pos.y));
+    light = mix(light, seaLight, si);
+    sz = mix(sz, (.8 + s * s * 1.9) * uSize, si);
+    tone = mix(tone, clamp(.27 + .64 * k, 0.0, 1.0), si);
+  }
+
+  if (uPass > 1.5) {            // short trails while docking
+    float drift = 4.0 * di * (1.0 - di);
+    if (drift < .05 || si > .01) { cull(); return; }
+    pos += .135 * drift * k * (uCenter - uDockPos + uRadius * aim);
+    sz *= 1.3; light *= drift * .54;
+  } else if (uPass > .5) {      // faint reflection on the floor
+    float gap = uFloorY - pos.y;
+    if (di > .8 || si > .01 || light < .12 || gap <= 0.0) { cull(); return; }
+    light *= .26 * (1.0 - di) * clamp(1.0 - gap / (uRadius * 1.9), 0.0, 1.0);
+    pos = vec2(pos.x + uRadius * .034 * sin(b + t * 2.0), uFloorY + gap * .128 + uRadius * .013 * cos(b * 4.0 + t));
+    sz *= 1.26; tone *= .67;
+  }
+  if (light < .025) { cull(); return; }
+
+  vColor = mix(mix(uC0, uC1, tone), uGold, uLock * (1.0 - ring) * step(uGoldFrom, s) * mi);
+  vEnergy = light;
+  gl_Position = vec4((pos / uView * 2.0 - 1.0) * vec2(1.0, -1.0), 0.0, 1.0);
+  gl_PointSize = uLight > .5 ? max(2.0, sz * 2.9 * uDpr) : max(3.0, sz * 4.0 * uDpr);
+}`;
+
+const FRAG = `
+precision mediump float;
+uniform mediump float uLight;
+varying vec3 vColor; varying float vEnergy;
+void main() {
+  vec2 uv = gl_PointCoord * 2.0 - 1.0;
+  float rr = dot(uv, uv);
+  if (uLight > .5) {
+    float alpha = clamp(exp(-5.5 * rr) * vEnergy * 1.35, 0.0, .92) * step(rr, 1.0);
+    gl_FragColor = vec4(vColor * alpha, alpha);
+  } else {
+    float e = (exp(-22.0 * rr) * 1.46 + .105 * exp(-3.9 * rr)) * vEnergy;
+    gl_FragColor = vec4(e * vColor, e * .54);
+  }
+}`;
+
+/* Seeded, so the cloud is identical on every visit. */
+function buildPoints() {
+  let seed = 81203;
+  const rand = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
+  const noise = () => rand() + rand() + rand() - 1.5;
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', mark.querySelector('path').getAttribute('d'));
+  const length = path.getTotalLength();
+  const track = Array.from({ length: 2400 }, (_, i) => path.getPointAtLength(length * i / 2400));
+  const data = new Float32Array(MAX_POINTS * 12);
+  const TAU = Math.PI * 2;
+  for (let i = 0; i < MAX_POINTS; i++) {
+    const k = rand(), a = rand() * TAU, strand = rand(), ring = rand() < .49, wide = rand() < .16;
+    let y = 2 * rand() - 1, r = 1;
+    if (k < .25) y = .28 * Math.sin(2 * a + strand * .85) + .13 * Math.cos(3 * a) + .06 * noise() + .1;
+    if (k > .83) r = 1 + Math.pow(rand(), 3) * 1.02;
+    else r += noise() * (k < .25 ? .014 : .043);
+    const rad = Math.sqrt(Math.max(0, 1 - y * y)) * r;
+    const u = rand(), p = track[Math.floor(u * track.length)];
+    const mx = ring ? Math.cos(u * TAU) : (p.x - 486) / 416;
+    const my = ring ? Math.sin(u * TAU) : (p.y - 584) / 416;
+    const spread = (wide ? .17 : 1) * (ring ? (wide ? .62 : .024) : (wide ? .83 : .048));
+    data.set([rad * Math.cos(a), y * r, rad * Math.sin(a), mx + noise() * spread, my + noise() * spread,
+              k, rand(), u, rand() * TAU, ring ? 1 : 0, wide ? 1 : 0, strand], i * 12);
+  }
+  return data;
+}
+
+let points = null;
+function createField(canvas) {
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: true, depth: false, premultipliedAlpha: true, powerPreference: 'low-power' });
+  if (!gl) return null;
+  const program = gl.createProgram();
+  for (const [type, source] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(shader)); return null; }
+    gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(program)); return null; }
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, points || (points = buildPoints()), gl.STATIC_DRAW);
+  for (const [name, size, offset] of [['aSphere', 3, 0], ['aMark', 2, 3], ['aSeed', 4, 5], ['aFlags', 3, 9]]) {
+    const loc = gl.getAttribLocation(program, name);
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 48, offset * 4);
+  }
+  const u = {};
+  ['uView', 'uCenter', 'uDockPos', 'uMask', 'uC0', 'uC1', 'uGold', 'uDpr', 'uTime', 'uSpin', 'uTiltPointer', 'uRadius', 'uDockRadius',
+   'uForm', 'uDock', 'uSea', 'uIntro', 'uNeedle', 'uLock', 'uArc', 'uFloorY', 'uWaveY', 'uSeaTop', 'uPass', 'uSize', 'uGoldFrom', 'uLight']
+    .forEach(name => { u[name] = gl.getUniformLocation(program, name); });
+  gl.enable(gl.BLEND);
+  return { gl, u };
+}
+let field = createField(pointCanvas);
+if (!field) root.classList.add('no-webgl');
+function useField(next) { field = next; root.classList.toggle('no-webgl', !next); dirty(); }
+pointCanvas.addEventListener('webglcontextlost', e => { e.preventDefault(); useField(null); });
+pointCanvas.addEventListener('webglcontextrestored', () => useField(createField(pointCanvas)));
+
+function drawField(arc) {
+  const { gl, u } = field;
+  gl.viewport(0, 0, pointCanvas.width, pointCanvas.height);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.blendFunc(gl.ONE, theme.light ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
+  const R = L.R, t = live.time;
+  gl.uniform2f(u.uView, L.w, L.h);
+  gl.uniform2f(u.uCenter, L.cx + live.px * R * .033, L.cy + (Math.sin(t * .85) * .015 + live.py * .025) * R);
+  gl.uniform2f(u.uDockPos, L.dx, L.dy);
+  gl.uniform3f(u.uMask, L.maskAxis, L.mask0, L.mask1);
+  gl.uniform3fv(u.uC0, theme.c0);
+  gl.uniform3fv(u.uC1, theme.c1);
+  gl.uniform3fv(u.uGold, theme.gold);
+  gl.uniform1f(u.uLight, theme.light);
+  gl.uniform1f(u.uGoldFrom, theme.goldFrom);
+  gl.uniform1f(u.uDpr, L.dpr);
+  gl.uniform1f(u.uTime, t);
+  gl.uniform1f(u.uSpin, live.spin + live.px * .11);
+  gl.uniform1f(u.uTiltPointer, live.py * .07);
+  gl.uniform1f(u.uRadius, R);
+  gl.uniform1f(u.uDockRadius, L.dr);
+  gl.uniform1f(u.uForm, state.form);
+  gl.uniform1f(u.uDock, state.dock);
+  gl.uniform1f(u.uSea, state.sea);
+  gl.uniform1f(u.uIntro, state.intro);
+  gl.uniform1f(u.uNeedle, (state.needle - BEARING) * Math.PI / 180);
+  gl.uniform1f(u.uLock, live.lock);
+  gl.uniform1f(u.uArc, arc);
+  gl.uniform1f(u.uFloorY, L.floorY);
+  gl.uniform1f(u.uWaveY, L.waveY);
+  gl.uniform1f(u.uSeaTop, L.seaTop);
+  gl.uniform1f(u.uSize, Math.max(.73, Math.min(1, R / 230)) * Math.min(1.25, Math.sqrt(45000 / L.count)));
+  gl.uniform1f(u.uPass, 0);
+  gl.drawArrays(gl.POINTS, 0, L.count);
+  if (state.dock < .8 && state.sea < .01) { gl.uniform1f(u.uPass, 1); gl.drawArrays(gl.POINTS, 0, Math.floor(L.count / 6)); }
+  if (state.dock > .02 && state.dock < .98) { gl.uniform1f(u.uPass, 2); gl.drawArrays(gl.POINTS, 0, Math.floor(L.count / 7)); }
+}
+
+/* ---------------------------------------------------------------- glow and floor rings (2D canvas) */
+const g = groundCanvas.getContext('2d');
+const ARCS = [.32, .42, .51, .72, .75, .96, 1.19, 1.24, 1.52, 1.87, 2.34, 2.9];
+const contour = new Path2D(mark.querySelector('path').getAttribute('d'));
+function haze(x, y, rx, ry, stops) {
+  g.save();
+  g.translate(x, y);
+  g.scale(rx, ry);
+  const gradient = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+  stops.forEach(([offset, color]) => gradient.addColorStop(offset, color));
+  g.fillStyle = gradient;
+  g.fillRect(-1, -1, 2, 2);
+  g.restore();
+}
+let glow = { key: '' };
+function contourGlow() {                    // shadowBlur is costly, so draw the glow once per size and theme
+  const size = Math.ceil((L.R * 1.5 + 128) * L.dpr), key = `${size}|${theme.contour}`;
+  if (glow.key !== key) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    const x = canvas.getContext('2d'), scale = L.R * L.dpr / 416;
+    x.translate(size / 2, size / 2);
+    x.scale(scale, scale);
+    x.translate(-486, -584);
+    x.strokeStyle = theme.contour;
+    x.lineWidth = 34;
+    x.lineJoin = x.lineCap = 'round';
+    x.shadowColor = theme.contourGlow;
+    x.shadowBlur = 32 * L.dpr;
+    x.stroke(contour);
+    glow = { key, canvas, size };
+  }
+  return glow;
+}
+function drawGround() {
+  const { w, h, dpr, cx, cy, R } = L;
+  const { form, dock, sea, intro } = state;
+  const fade = (1 - dock) * intro;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, w, h);
+  g.save();
+  g.globalCompositeOperation = theme.composite;
+  g.globalAlpha = fade;
+  haze(cx, cy, R * 1.57, R * 1.57, theme.aura);
+  haze(cx + R * .24, cy - R * .82, R * .88, R * .56, theme.spill);
+  // glow under the resting compass; gone as soon as the points start to fly (they ease per point, this would not)
+  const glowAlpha = form * fade * Math.max(0, 1 - dock * 5) * .21;
+  if (glowAlpha > .002) {
+    const { canvas, size } = contourGlow();
+    g.save();
+    g.translate(cx, cy);
+    g.rotate((state.needle - BEARING) * Math.PI / 180);
+    g.globalAlpha = glowAlpha;
+    g.drawImage(canvas, -size / dpr / 2, -size / dpr / 2, size / dpr, size / dpr);
+    g.restore();
+  }
+  g.globalAlpha = fade;
+  haze(cx, L.floorY, R * 1.97, R * .41, theme.floor);
+  haze(cx, L.floorY, R * 1.11, R * .046, theme.core);
+  g.translate(cx, L.floorY);
+  g.scale(R, R * .145);
+  ARCS.forEach((radius, i) => {
+    const strong = i % 3 === 0, phase = live.time * (i % 2 ? .19 : -.13) + i * 1.7;
+    g.lineWidth = (strong ? 4 : 2.8) / R;
+    g.strokeStyle = theme.ring[strong ? 0 : 1];
+    if (i === 5 || i === 8) g.setLineDash([.009, .022]);
+    g.beginPath(); g.arc(0, 0, radius, 0, Math.PI * 2); g.stroke();
+    g.setLineDash([]);
+    if (i < 9) { g.strokeStyle = theme.arc[strong ? 0 : 1]; g.beginPath(); g.arc(0, 0, radius, phase, phase + .42); g.stroke(); }
+  });
+  g.restore();
+  if (sea > 0) { g.globalAlpha = sea; haze(w * .5, h * .83, w * .84, h * .43, theme.tide); g.globalAlpha = 1; }
+}
+
+/* ---------------------------------------------------------------- layout and render */
+function measure() {
+  const box = frame.getBoundingClientRect();
+  const m = mark.getBoundingClientRect(), b = brand.getBoundingClientRect();
+  L.w = box.width;
+  L.h = box.height;
+  L.portrait = portraitQuery.matches;
+  // offset* ignores transforms, so the dock target stays right while the header is animating in
+  L.dx = bar.offsetLeft + bar.clientLeft + brand.offsetLeft + (m.left - b.left) + m.width / 2;
+  L.dy = bar.offsetTop + bar.clientTop + brand.offsetTop + (m.top - b.top) + m.height / 2;
+  L.dr = m.width * .468;
+  const bottom = el => el.offsetTop + el.offsetHeight;
+  const nexusBottom = bottom(chapters[2]);
+  if (L.portrait) {
+    // the field takes whatever room the copy leaves, so the two never collide
+    const textBottom = Math.max(bottom(chapters[0]), bottom(chapters[1]));
+    const room = Math.max(130, controls.offsetTop - textBottom);
+    L.R = Math.min(L.w * .36, room / 2.5);
+    L.cx = L.w * .5;
+    L.cy = textBottom + L.R * 1.06 + Math.max(0, room - L.R * 2.55) * .45;
+    L.maskAxis = 1; L.mask0 = textBottom - L.h * .03; L.mask1 = textBottom + L.h * .05;
+    L.waveY = Math.max(L.h * .8, nexusBottom + 36);
+  } else {
+    L.cx = L.w * .715;
+    L.cy = L.h * .5;
+    L.R = Math.min(L.w * .17, L.h * .27);
+    L.maskAxis = 0; L.mask0 = L.w * .39; L.mask1 = L.w * .52;
+    L.waveY = Math.max(L.h * .78, nexusBottom + 30);
+  }
+  L.seaTop = nexusBottom + 10;
+  L.floorY = L.cy + L.R * 1.14;
+  L.count = L.portrait || L.h < 560 ? 32000 : MAX_POINTS;
+  L.dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(4.4e6 / (L.w * L.h)));
+
+  for (const canvas of [groundCanvas, pointCanvas]) {
+    const width = Math.round(L.w * L.dpr), height = Math.round(L.h * L.dpr);
+    if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+  }
+  gsap.set(lockRing, { left: L.cx - L.R, top: L.cy - L.R, width: L.R * 2, height: L.R * 2 });
+  gsap.set(fallback, { left: L.cx - L.R, top: L.cy - L.R, width: L.R * 2, height: L.R * 2 });
+  $$('[data-sr]').forEach(el => { el.textContent = `${L.count.toLocaleString('en-US')} ${el.dataset.sr}`; });
+  dirty();
+}
+
+const setText = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+const heading = deg => `${String(Math.round(((deg % 360) + 360) % 360) % 360).padStart(3, '0')}°`;
+
+function render() {
+  const arc = L.h * (L.portrait ? .045 : .052);
+  drawGround();
+  if (field) drawField(arc);
+  else {                                   // static mark still turns to its bearing, then leaves
+    fallback.style.transform = `rotate(${state.needle - BEARING}deg)`;
+    fallback.style.opacity = String(1 - state.dock);
+  }
+  odo.count(state.countRatio * L.count);
+  odo.aligned(Math.round(clamp01((state.form - .45) / .55) * L.count));   // matches the shader's per-point timing
+  odo.points(state.statRatio * L.count);
+  odo.disc(state.statDisc);
+  odo.dir(state.statDir);
+  setText(scanNum, heading(live.spin * 150));
+  setText(lockNum, heading(state.needle));
+}
+
+gsap.ticker.add((time, deltaMs) => {
+  if (!live.visible) return;
+  if (!live.paused) {
+    const dt = Math.min(.05, deltaMs / 1000);
+    live.time += dt;
+    live.kick += (live.kickTarget - live.kick) * .12;
+    live.kickTarget *= .9;
+    live.spin += dt * (.147 + live.kick * 1.6);        // fast scrolling spins the sphere
+    live.px += (live.tx - live.px) * .07;
+    live.py += (live.ty - live.py) * .07;
+    wheel.style.transform = `translateY(${(3 - 3 * Math.cos(live.time * 3)).toFixed(2)}px)`;
+    live.dirty = true;
+  }
+  if (!live.dirty) return;
+  live.dirty = false;
+  render();
+});
+
+/* ---------------------------------------------------------------- chapter state */
+const HINTS = [['Scroll to explore', '#direction'], ['Scroll to continue', '#nexus'], ['Replay', '#signal']];
+
+function moveDot(instant) {
+  const x = tabs[Math.max(0, live.chapter)].offsetLeft;
+  if (instant || reduceQuery.matches) gsap.set(tabDot, { x });
+  else gsap.to(tabDot, { x, duration: .7, ease: 'expo.out', overwrite: true });
+}
+function setChapter(i) {
+  if (i === live.chapter) return;
+  const first = live.chapter < 0;
+  live.chapter = i;
+  tabs.forEach((tab, n) => n === i ? tab.setAttribute('aria-current', 'location') : tab.removeAttribute('aria-current'));
+  chapters.forEach((chapter, n) => { chapter.inert = n !== i; });
+  moveDot(first);
+  const [label, href] = HINTS[i];
+  nextLink.setAttribute('href', href);
+  mouseIcon.style.display = i === 2 ? 'none' : '';
+  if (first || reduceQuery.matches) { hint.textContent = label; return; }
+  gsap.to(hint, { duration: .7, scrambleText: { text: label, chars: 'lowerCase', speed: .5 }, overwrite: true });
+  const eyebrow = $('.eyebrow-text', chapters[i]);
+  gsap.to(eyebrow, { duration: .9, scrambleText: { text: eyebrow.dataset.text, chars: 'upperCase', speed: .4 }, overwrite: true });
+}
+function setLocked(on) {
+  if (on === live.locked) return;
+  live.locked = on;
+  gsap.to(live, { lock: on ? 1 : 0, duration: .5, overwrite: 'auto', onUpdate: dirty });
+  lockNum.classList.toggle('is-locked', on);
+  setText(lockLabel, on ? 'ENE · locked' : 'heading');
+  if (on && !reduceQuery.matches) {
+    gsap.fromTo(lockRing, { autoAlpha: .9, scale: .9 }, { autoAlpha: 0, scale: 1.42, duration: 1.2, ease: 'power2.out', overwrite: true });
+  }
+}
+function syncUI(p) {
+  fill.style.transform = `scaleX(${p})`;
+  progressBar.setAttribute('aria-valuenow', Math.round(p * 100));
+  progressDots[1].classList.toggle('lit', p > .49);
+  progressDots[2].classList.toggle('lit', p > .99);
+  setChapter(p < .25 ? 0 : p < .77 ? 1 : 2);
+  setLocked(p > .445 && p < .66);
+  dirty();
+}
+
+/* ---------------------------------------------------------------- the story */
+function paintGradient() {
+  const style = getComputedStyle(root);
+  const mix = gsap.utils.interpolate(['--blue-1', '--blue-2', '--blue-3'].map(name => style.getPropertyValue(name).trim()));
+  $$('.line-glow').forEach(line => {
+    const chars = $$('.ch', line);
+    if (!chars.length) return;
+    line.classList.add('is-split');
+    chars.forEach((char, i) => { char.style.color = mix(i / Math.max(1, chars.length - 1)); });
+  });
+}
+
+function fullMotion() {
+  const [signal, direction, nexus] = chapters.map(el => {
+    // headings keep the default aria-label; paragraphs cannot be named that way, so their words stay readable text
+    const head = SplitText.create($('.headline', el), { type: 'words,chars', tag: 'span', wordsClass: 'wd', charsClass: 'ch' });
+    const lede = SplitText.create($('.lede', el), { type: 'words', tag: 'span', wordsClass: 'lw', aria: 'none' });
+    return { el, chars: head.chars, words: head.words, lede: lede.words, q: sel => $(sel, el), qa: sel => $$(sel, el) };
+  });
+  paintGradient();
+  Object.assign(state, { intro: 0, form: 0, needle: -360, dock: 0, sea: 0, countRatio: 0, statRatio: 0, statDisc: 0, statDir: 0 });
+  gsap.set(chapters, { autoAlpha: i => (i === 0 ? 1 : 0) });
+
+  const rise = { yPercent: 118, rotateX: -80, transformOrigin: '50% 100%' };
+  const risen = { yPercent: 0, rotateX: 0 };
+  const hazy = { autoAlpha: 0, y: 14, filter: 'blur(8px)' };
+  const sharp = { autoAlpha: 1, y: 0, filter: 'blur(0px)' };
+
+  /* Intro: plays once on load. It animates the letters; the scroll timeline moves whole words,
+     so the two never fight over the same element. */
+  gsap.timeline({ defaults: { ease: 'expo.out' }, onUpdate: dirty })
+    .to(state, { intro: 1, duration: 2.4, ease: 'power2.out' }, 0)
+    .from(bar, { y: -24, autoAlpha: 0, duration: 1 }, .15)
+    .from(signal.q('.eyebrow').children, { autoAlpha: 0, x: -16, duration: .8, stagger: .08 }, .35)
+    .from(signal.chars, { ...rise, duration: 1.2, stagger: .028 }, .35)
+    .fromTo(signal.lede, hazy, { ...sharp, duration: .9, stagger: .018, clearProps: 'filter' }, .8)
+    .from(signal.qa('.stat'), { autoAlpha: 0, y: 16, duration: .8, stagger: .1 }, 1.05)
+    .to(state, { countRatio: 1, duration: 1.8, ease: 'power3.out' }, 1.05)
+    .from(controls, { autoAlpha: 0, duration: .8 }, 1.1);
+
+  /* Scroll: one scrubbed timeline, 0 to 1, with a label per chapter. */
+  const tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    onUpdate() { syncUI(this.progress()); },
+    scrollTrigger: {
+      id: 'story',
+      trigger: hero,
+      start: 'top top',
+      end: () => '+=' + Math.round(window.innerHeight * 3),
+      pin: true,
+      anticipatePin: 1,
+      scrub: .8,
+      // inertia: false, or a fast swipe projects past the middle chapter and skips it
+      snap: { snapTo: 'labelsDirectional', inertia: false, duration: { min: .35, max: 1.1 }, delay: .12, ease: 'power2.inOut' },
+      onUpdate: self => { live.kickTarget = gsap.utils.clamp(-1, 1, self.getVelocity() / 3500); }
+    }
+  });
+  const leave = { yPercent: -118, rotateX: 60, transformOrigin: '50% 0%' };
+
+  tl.addLabel('signal', 0).addLabel('direction', .5).addLabel('nexus', 1)
+    // points gather into the compass while the needle sweeps a full turn and settles
+    .to(state, { form: 1, duration: .39, ease: 'sine.inOut' }, .04)
+    .to(state, { needle: BEARING, duration: .34, ease: 'back.out(1.1)' }, .12)
+    // Signal leaves
+    .to(signal.words, { ...leave, duration: .1, stagger: .012, ease: 'power2.in' }, .07)
+    .to([signal.q('.eyebrow'), signal.q('.readout')], { autoAlpha: 0, y: -18, duration: .08, ease: 'power1.in' }, .08)
+    .to(signal.q('.lede'), { autoAlpha: 0, y: -26, duration: .09, ease: 'power1.in' }, .09)
+    .set(signal.el, { autoAlpha: 0 }, .23)
+    // Direction arrives, holds, leaves
+    .set(direction.el, { autoAlpha: 1 }, .25)
+    .fromTo(direction.chars, rise, { ...risen, duration: .09, stagger: { amount: .07 }, ease: 'power3.out' }, .26)
+    .fromTo([direction.q('.eyebrow'), direction.q('.readout')], { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: .08, ease: 'power1.out' }, .3)
+    .fromTo(direction.lede, hazy, { ...sharp, duration: .07, stagger: { amount: .07 }, ease: 'power1.out' }, .31)
+    .to(direction.words, { ...leave, duration: .09, stagger: .012, ease: 'power2.in' }, .6)
+    .to([direction.q('.eyebrow'), direction.q('.lede'), direction.q('.readout')], { autoAlpha: 0, y: -22, duration: .09, ease: 'power1.in' }, .62)
+    .set(direction.el, { autoAlpha: 0 }, .74)
+    // the compass docks into the header mark, then pours into a wave
+    .to(state, { dock: 1, duration: .27, ease: 'sine.inOut' }, .62)
+    .to(mark, { opacity: .12, duration: .06 }, .6)
+    .to(mark, { opacity: 1, duration: .06 }, .84)
+    .to(state, { sea: 1, duration: .26, ease: 'sine.inOut' }, .72)
+    // Nexus arrives and the numbers count up with the scroll
+    .set(nexus.el, { autoAlpha: 1 }, .75)
+    .fromTo(nexus.q('.eyebrow'), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: .06 }, .76)
+    .fromTo(nexus.chars, rise, { ...risen, duration: .09, stagger: { amount: .07 }, ease: 'power3.out' }, .77)
+    .fromTo(nexus.lede, hazy, { ...sharp, duration: .07, stagger: { amount: .06 }, ease: 'power1.out' }, .82)
+    .fromTo(nexus.qa('.stat'), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: .07, stagger: .018, ease: 'power1.out' }, .83)
+    .to(state, { statRatio: 1, duration: .12, ease: 'power2.out' }, .85)
+    .to(state, { statDisc: 3, duration: .09, ease: 'power2.out' }, .87)
+    .to(state, { statDir: 1, duration: .07, ease: 'power2.out' }, .9)
+    .fromTo(nexus.q('.cta-wrap'), { autoAlpha: 0, y: 18, scale: .9 }, { autoAlpha: 1, y: 0, scale: 1, duration: .08, ease: 'back.out(1.7)' }, .9)
+    .set({}, {}, 1);
+
+  syncUI(tl.progress());
+  // gsap.matchMedia() reverts the tweens and SplitText; only the hand-made changes need undoing
+  return () => {
+    live.kickTarget = 0;
+    live.chapter = -1;
+    $$('.line-glow').forEach(line => line.classList.remove('is-split'));
+  };
+}
+
+/* Reduced motion: three still scenes, no tweened morphing, no snapping, ambient motion off. */
+function stillMotion() {
+  const SCENES = [
+    { intro: 1, form: 0, needle: -360, dock: 0, sea: 0, countRatio: 1, statRatio: 0, statDisc: 0, statDir: 0 },
+    { intro: 1, form: 1, needle: BEARING, dock: 0, sea: 0, countRatio: 1, statRatio: 0, statDisc: 0, statDir: 0 },
+    { intro: 1, form: 1, needle: BEARING, dock: 1, sea: 1, countRatio: 1, statRatio: 1, statDisc: 3, statDir: 1 }
+  ];
+  live.paused = true;
+  updateMotionButton();
+  const show = self => {
+    const i = Math.round(self.progress * 2);
+    Object.assign(state, SCENES[i]);
+    gsap.set(chapters, { autoAlpha: n => (n === i ? 1 : 0) });
+    syncUI(i / 2);
+  };
+  show(ScrollTrigger.create({
+    id: 'story', trigger: hero, start: 'top top', end: () => '+=' + Math.round(window.innerHeight * 2), pin: true,
+    onUpdate: show, onRefresh: show
+  }));
+  return () => { live.paused = false; live.chapter = -1; updateMotionButton(); };
+}
+
+/* ---------------------------------------------------------------- controls */
+function updateMotionButton() {
+  motionBtn.setAttribute('aria-label', `${live.paused ? 'Resume' : 'Pause'} ambient motion`);
+  $('path', motionBtn).setAttribute('d', live.paused ? 'M8 5.5 18.5 12 8 18.5Z' : 'M9 6v12M15 6v12');
+  dirty();
+}
+motionBtn.addEventListener('click', () => { live.paused = !live.paused; updateMotionButton(); });
+
+function setTheme(mode) {
+  if (mode === 'light') root.dataset.mode = 'light';
+  else delete root.dataset.mode;
+  theme = THEMES[mode];
+  themeBtn.setAttribute('aria-label', `Switch to ${mode === 'light' ? 'dark' : 'light'} theme`);
+  $('meta[name="theme-color"]').content = mode === 'light' ? '#dfe7f5' : '#02040b';
+  paintGradient();
+  dirty();
+}
+themeBtn.addEventListener('click', () => {
+  const mode = root.dataset.mode === 'light' ? 'dark' : 'light';
+  setTheme(mode);
+  try { localStorage.setItem('cniq-theme', mode); } catch (e) { /* private mode */ }
+});
+
+function go(i, duration = 1.4) {
+  const st = ScrollTrigger.getById('story');
+  if (!st) return;
+  const y = st.start + (st.end - st.start) * (i / 2);
+  if (reduceQuery.matches || !duration) window.scrollTo(0, y);
+  else gsap.to(window, { scrollTo: { y, autoKill: true }, duration, ease: 'power3.inOut', overwrite: true });
+}
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const i = chapters.findIndex(c => '#' + c.id === link.getAttribute('href'));
+  if (i < 0 || !ScrollTrigger.getById('story')) return;
+  e.preventDefault();
+  go(i);
+});
+
+window.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || live.paused) return;
+  live.tx = e.clientX / innerWidth - .5;
+  live.ty = e.clientY / innerHeight - .5;
+}, { passive: true });
+
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  $$('[data-magnetic]').forEach(el => {
+    const x = gsap.quickTo(el, 'x', { duration: .45, ease: 'power3' });
+    const y = gsap.quickTo(el, 'y', { duration: .45, ease: 'power3' });
+    el.addEventListener('pointermove', e => {
+      if (reduceQuery.matches) return;
+      const r = el.getBoundingClientRect();
+      x((e.clientX - r.left - r.width / 2) * .22);
+      y((e.clientY - r.top - r.height / 2) * .32);
+    });
+    el.addEventListener('pointerleave', () => { x(0); y(0); });
+  });
+}
+
+/* ---------------------------------------------------------------- boot */
+function boot() {
+  try {
+    setTheme(root.dataset.mode === 'light' ? 'light' : 'dark');
+    measure();
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', fullMotion);
+    mm.add('(prefers-reduced-motion: reduce)', stillMotion);
+    ScrollTrigger.addEventListener('refresh', () => { measure(); moveDot(true); });
+    new IntersectionObserver(([entry]) => { live.visible = entry.isIntersecting; dirty(); }).observe(hero);
+    root.classList.add('ready');
+    ScrollTrigger.refresh();
+    const i = chapters.findIndex(c => '#' + c.id === location.hash);
+    if (i > 0) go(i, 0);
+  } catch (error) {
+    console.error(error);
+    root.classList.remove('anim');
+  }
+}
+// split text only after the web font is in, so letters are measured correctly
+const fonts = document.fonts.ready;
+Promise.race([fonts, new Promise(resolve => setTimeout(resolve, 1500))]).then(() => {
+  boot();
+  fonts.then(() => ScrollTrigger.refresh());   // re-measure if the font arrived after the timeout
+});
+})();
+</script>
+</body>
+</html>
