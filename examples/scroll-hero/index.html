@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Compass Nexus iQ hero</title>
-<meta name="claude:search" content="A scroll-driven hero section for Compass Nexus iQ. Scrolling gathers a glowing sphere of points into a compass needle that locks onto a bearing on a drawn dial, docks into the logo and flows into a wave under a call to action. Built with GSAP ScrollTrigger, animated lettering and rolling counters, in dark and light themes.">
+<meta name="claude:search" content="A scroll-driven hero section for Compass Nexus iQ. It presents employee transportation: scrolling gathers a glowing sphere of points into a compass needle that locks onto a bearing on a drawn dial, docks into the logo and flows into a wave under a call to action. Built with GSAP ScrollTrigger, animated lettering and rolling counters, in dark and light themes.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="We build AI agents and digital experiences that turn complex data into clear decisions.">
+<meta name="description" content="Safe, professionally managed employee transportation for IT campuses, enterprises, industrial sites and ports, based in Thiruvananthapuram.">
 <meta name="theme-color" content="#02040b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,7 +73,6 @@ html.anim .frame{position:absolute;inset:var(--edge);margin:0;
 .fallback circle{stroke:var(--accent)}
 .fallback path{stroke:var(--spark)}
 .no-webgl .fallback{display:block}
-.no-webgl .pts{display:none}
 .lock-ring{position:absolute;z-index:1;border-radius:50%;border:1.5px solid var(--gold);pointer-events:none;visibility:hidden;opacity:0;
   box-shadow:0 0 28px oklch(84% .12 82 / .45),inset 0 0 28px oklch(84% .12 82 / .2)}
 .coords{position:absolute;z-index:3;right:calc(var(--inset) * .34);top:50%;margin:0;transform:translateY(-50%);writing-mode:vertical-rl;
@@ -153,13 +152,13 @@ html:not(.anim) .readout,html:not(.anim) .controls{display:none}
 #nexus .lede{margin-inline:auto}
 
 /* ---------- number readouts ---------- */
-.readout{display:flex;flex-wrap:wrap;gap:16px clamp(22px,3vw,44px);margin:clamp(18px,3.2vh,36px) 0 0;padding:0;list-style:none}
+.readout{display:flex;gap:16px clamp(18px,3vw,44px);margin:clamp(18px,3.2vh,36px) 0 0;padding:0;list-style:none}
 #nexus .readout{justify-content:center}
-.stat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-left:14px;border-left:1px solid var(--hairline);text-align:left}
+.stat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding-left:14px;border-left:1px solid var(--hairline);text-align:left}
 .num{display:flex;height:1em;font-size:clamp(1.5rem,min(2.4vw,4vh),2.2rem);font-weight:500;line-height:1;
   font-variant-numeric:tabular-nums;transition:color .35s}
 .num.is-gold,.num.is-locked{color:var(--gold)}
-.label{color:var(--nav);font-size:.68rem;font-weight:500;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.label{color:var(--nav);font-size:.68rem;font-weight:500;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;text-wrap:balance}
 .od-col{display:block;width:.6em;height:1em;overflow:hidden}
 .od-strip{display:block}
 .od-strip i{display:block;height:1em;font-style:normal;line-height:1;text-align:center}
@@ -273,6 +272,7 @@ html.anim .controls{position:absolute;padding:0;left:calc(var(--inset) + 1.8vw);
 }
 @media (min-aspect-ratio:1/1) and (min-width:961px) and (max-width:1150px) and (min-height:561px){
   #nexus{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #nexus .headline{font-size:clamp(3rem,min(7.4vw,16vh),10rem)}
   #nexus .readout{column-gap:14px}
   #nexus .label{letter-spacing:.09em}
 }
@@ -302,45 +302,45 @@ html.anim .controls{position:absolute;padding:0;left:calc(var(--inset) + 1.8vw);
       </a>
       <nav class="tabs" aria-label="Chapters">
         <span class="tab-dot" aria-hidden="true"></span>
-        <a href="#signal" aria-current="location">Signal</a>
-        <a href="#direction">Direction</a>
-        <a href="#nexus">Nexus</a>
+        <a href="#signal" aria-current="location">Pickup</a>
+        <a href="#direction">Record</a>
+        <a href="#nexus">Invoice</a>
       </nav>
-      <a class="pill" href="https://cniq-intelligence-engineering.cniq-in.chatgpt.site/" data-magnetic>Explore work</a>
+      <a class="pill" href="https://compassmobilityindia.com/" data-magnetic>Contact us</a>
     </header>
 
     <div class="story">
-      <article class="chapter" id="signal" aria-label="Signal">
-        <p class="eyebrow"><span class="idx" aria-hidden="true">01</span><i aria-hidden="true"></i><span class="eyebrow-text" data-text="AI &amp; Digital Engineering">AI &amp; Digital Engineering</span></p>
-        <h1 class="headline"><span class="line">Intelligence</span> <span class="line line-glow">in motion.</span></h1>
-        <p class="lede">We build AI agents and digital experiences that turn complex data into clear decisions.</p>
+      <article class="chapter" id="signal" aria-label="Pickup">
+        <p class="eyebrow"><span class="idx" aria-hidden="true">01</span><i aria-hidden="true"></i><span class="eyebrow-text" data-text="Employee transportation">Employee transportation</span></p>
+        <h1 class="headline"><span class="line">Every pickup,</span> <span class="line line-glow">on course.</span></h1>
+        <p class="lede">Safe, professionally managed transport for the people at IT campuses, enterprises, industrial sites and ports.</p>
         <ul class="readout">
-          <li class="stat pts"><span class="num" data-od="count" aria-hidden="true"></span><span class="label" aria-hidden="true">points of light</span><span class="sr" data-sr="points of light"></span></li>
+          <li class="stat"><span class="num" data-od="docs" aria-hidden="true"></span><span class="label" aria-hidden="true">vehicle documents</span><span class="sr">5 vehicle documents tracked</span></li>
           <li class="stat"><span class="num" data-hdg="scan" aria-hidden="true">000°</span><span class="label" aria-hidden="true">scanning</span><span class="sr">searching for a heading</span></li>
         </ul>
       </article>
 
-      <article class="chapter" id="direction" aria-label="Direction">
-        <p class="eyebrow"><span class="idx" aria-hidden="true">02</span><i aria-hidden="true"></i><span class="eyebrow-text" data-text="Our compass">Our compass</span></p>
-        <h2 class="headline"><span class="line">One clear</span> <span class="line line-glow">direction.</span></h2>
-        <p class="lede">Every point finds its place. Our compass brings intelligence, design and engineering together.</p>
+      <article class="chapter" id="direction" aria-label="Record">
+        <p class="eyebrow"><span class="idx" aria-hidden="true">02</span><i aria-hidden="true"></i><span class="eyebrow-text" data-text="Verified trips">Verified trips</span></p>
+        <h2 class="headline"><span class="line">One clear</span> <span class="line line-glow">record.</span></h2>
+        <p class="lede">Booking, vehicle, driver, route and kilometres are checked before a trip is billed. Then the record is locked.</p>
         <ul class="readout">
-          <li class="stat pts"><span class="num" data-od="aligned" aria-hidden="true"></span><span class="label" aria-hidden="true">points aligned</span><span class="sr" data-sr="points aligned"></span></li>
+          <li class="stat"><span class="num" data-od="checks" aria-hidden="true"></span><span class="label" aria-hidden="true">checks before billing</span><span class="sr">9 checks before billing</span></li>
           <li class="stat"><span class="num" data-hdg="lock" aria-hidden="true">000°</span><span class="label" data-lock-label aria-hidden="true">heading</span><span class="sr">heading 060 degrees, east-northeast</span></li>
         </ul>
       </article>
 
-      <article class="chapter" id="nexus" aria-label="Nexus">
+      <article class="chapter" id="nexus" aria-label="Invoice">
         <p class="eyebrow"><span class="idx" aria-hidden="true">03</span><i aria-hidden="true"></i><span class="eyebrow-text" data-text="Compass Nexus iQ">Compass Nexus iQ</span></p>
-        <h2 class="headline"><span class="line">From signal</span> <span class="line line-glow">to action.</span></h2>
-        <p class="lede">Explore the systems we build, from custom AI agents to immersive 3D experiences.</p>
+        <h2 class="headline"><span class="line">From booking</span> <span class="line line-glow">to invoice.</span></h2>
+        <p class="lede">Each invoice links back to its verified trips, so your finance team can check every kilometre.</p>
         <ul class="readout">
-          <li class="stat pts"><span class="num" data-od="points" aria-hidden="true"></span><span class="label" aria-hidden="true">points of light</span><span class="sr" data-sr="points of light"></span></li>
-          <li class="stat"><span class="num" data-od="disc" aria-hidden="true"></span><span class="label" aria-hidden="true">disciplines</span><span class="sr">3 disciplines</span></li>
-          <li class="stat"><span class="num is-gold" data-od="dir" aria-hidden="true"></span><span class="label" aria-hidden="true">clear direction</span><span class="sr">1 clear direction</span></li>
+          <li class="stat"><span class="num" data-od="docs-end" aria-hidden="true"></span><span class="label" aria-hidden="true">vehicle documents</span><span class="sr">5 vehicle documents tracked</span></li>
+          <li class="stat"><span class="num" data-od="checks-end" aria-hidden="true"></span><span class="label" aria-hidden="true">checks per trip</span><span class="sr">9 checks per trip</span></li>
+          <li class="stat"><span class="num is-gold" data-od="record" aria-hidden="true"></span><span class="label" aria-hidden="true">record per trip</span><span class="sr">1 record per trip</span></li>
         </ul>
         <div class="cta-wrap">
-          <a class="pill pill-gold" href="https://cniq-intelligence-engineering.cniq-in.chatgpt.site/" data-magnetic>Explore engineering <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="pill pill-gold" href="https://compassmobilityindia.com/" data-magnetic>Talk to our team <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </article>
     </div>
@@ -390,6 +390,8 @@ const clamp01 = gsap.utils.clamp(0, 1);
 
 const BEARING = 60;          // the logo's own flight line, (446,600) to (699,452), points 60° ENE
 const MAX_POINTS = 48000;
+// the figures on screen; keep the screen-reader text in the markup in step
+const COUNTS = { docs: 5, checks: 9, record: 1 };
 
 const hero = $('.hero'), frame = $('.frame'), bar = $('.bar'), brand = $('.brand'), mark = $('#mark');
 const controls = $('.controls'), chapters = $$('.chapter'), tabs = $$('.tabs a'), tabDot = $('.tab-dot');
@@ -402,7 +404,7 @@ const reduceQuery = matchMedia('(prefers-reduced-motion: reduce)');
 const portraitQuery = matchMedia('(max-aspect-ratio: 1/1)');
 
 /* GSAP tweens these; the renderer only reads them. */
-const state = { intro: 1, form: 0, needle: -360, dock: 0, sea: 0, countRatio: 1, statRatio: 0, statDisc: 0, statDir: 0 };
+const state = { intro: 1, form: 0, needle: -360, dock: 0, sea: 0, docs: COUNTS.docs, docsEnd: 0, checksEnd: 0, record: 0 };
 /* Frame-by-frame values. */
 const live = { paused: false, visible: true, dirty: true, time: 0, spin: 0, kick: 0, kickTarget: 0,
                px: 0, py: 0, tx: 0, ty: 0, lock: 0, locked: false, chapter: -1 };
@@ -487,11 +489,11 @@ function odometer(el, max) {
   };
 }
 const odo = {
-  count: odometer($('[data-od="count"]'), MAX_POINTS),
-  aligned: odometer($('[data-od="aligned"]'), MAX_POINTS),
-  points: odometer($('[data-od="points"]'), MAX_POINTS),
-  disc: odometer($('[data-od="disc"]'), 3),
-  dir: odometer($('[data-od="dir"]'), 1)
+  docs: odometer($('[data-od="docs"]'), COUNTS.docs),
+  checks: odometer($('[data-od="checks"]'), COUNTS.checks),
+  docsEnd: odometer($('[data-od="docs-end"]'), COUNTS.docs),
+  checksEnd: odometer($('[data-od="checks-end"]'), COUNTS.checks),
+  record: odometer($('[data-od="record"]'), COUNTS.record)
 };
 
 /* ---------------------------------------------------------------- point field (WebGL) */
@@ -927,7 +929,6 @@ function measure() {
   }
   gsap.set(lockRing, { left: L.cx - L.R, top: L.cy - L.R, width: L.R * 2, height: L.R * 2 });
   gsap.set(fallback, { left: L.cx - L.R, top: L.cy - L.R, width: L.R * 2, height: L.R * 2 });
-  $$('[data-sr]').forEach(el => { el.textContent = `${L.count.toLocaleString('en-US')} ${el.dataset.sr}`; });
   dirty();
 }
 
@@ -942,11 +943,11 @@ function render() {
     fallback.style.transform = `rotate(${state.needle - BEARING}deg)`;
     fallback.style.opacity = String(1 - state.dock);
   }
-  odo.count(state.countRatio * L.count);
-  odo.aligned(Math.round(clamp01((state.form - .45) / .55) * L.count));   // matches the shader's per-point timing
-  odo.points(state.statRatio * L.count);
-  odo.disc(state.statDisc);
-  odo.dir(state.statDir);
+  odo.docs(state.docs);
+  odo.checks(Math.round(clamp01((state.form - .45) / .55) * COUNTS.checks));   // ticks up as the points find their place
+  odo.docsEnd(state.docsEnd);
+  odo.checksEnd(state.checksEnd);
+  odo.record(state.record);
   setText(scanNum, heading(live.spin * 150));
   setText(lockNum, heading(state.needle));
 }
@@ -1032,7 +1033,7 @@ function fullMotion() {
     return { el, chars: head.chars, words: head.words, lede: lede.words, q: sel => $(sel, el), qa: sel => $$(sel, el) };
   });
   paintGradient();
-  Object.assign(state, { intro: 0, form: 0, needle: -360, dock: 0, sea: 0, countRatio: 0, statRatio: 0, statDisc: 0, statDir: 0 });
+  Object.assign(state, { intro: 0, form: 0, needle: -360, dock: 0, sea: 0, docs: 0, docsEnd: 0, checksEnd: 0, record: 0 });
   gsap.set(chapters, { autoAlpha: i => (i === 0 ? 1 : 0) });
 
   const rise = { yPercent: 118, rotateX: -80, transformOrigin: '50% 100%' };
@@ -1049,7 +1050,7 @@ function fullMotion() {
     .from(signal.chars, { ...rise, duration: 1.2, stagger: .028 }, .35)
     .fromTo(signal.lede, hazy, { ...sharp, duration: .9, stagger: .018, clearProps: 'filter' }, .8)
     .from(signal.qa('.stat'), { autoAlpha: 0, y: 16, duration: .8, stagger: .1 }, 1.05)
-    .to(state, { countRatio: 1, duration: 1.8, ease: 'power3.out' }, 1.05)
+    .to(state, { docs: COUNTS.docs, duration: 1.8, ease: 'power3.out' }, 1.05)
     .from(controls, { autoAlpha: 0, duration: .8 }, 1.1)
     .from($('.coords'), { autoAlpha: 0, duration: 1 }, 1.3);
 
@@ -1100,9 +1101,9 @@ function fullMotion() {
     .fromTo(nexus.chars, rise, { ...risen, duration: .09, stagger: { amount: .07 }, ease: 'power3.out' }, .77)
     .fromTo(nexus.lede, hazy, { ...sharp, duration: .07, stagger: { amount: .06 }, ease: 'power1.out' }, .82)
     .fromTo(nexus.qa('.stat'), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: .07, stagger: .018, ease: 'power1.out' }, .83)
-    .to(state, { statRatio: 1, duration: .12, ease: 'power2.out' }, .85)
-    .to(state, { statDisc: 3, duration: .09, ease: 'power2.out' }, .87)
-    .to(state, { statDir: 1, duration: .07, ease: 'power2.out' }, .9)
+    .to(state, { docsEnd: COUNTS.docs, duration: .12, ease: 'power2.out' }, .85)
+    .to(state, { checksEnd: COUNTS.checks, duration: .09, ease: 'power2.out' }, .87)
+    .to(state, { record: COUNTS.record, duration: .07, ease: 'power2.out' }, .9)
     .fromTo(nexus.q('.cta-wrap'), { autoAlpha: 0, y: 18, scale: .9 }, { autoAlpha: 1, y: 0, scale: 1, duration: .08, ease: 'back.out(1.7)' }, .9)
     .set({}, {}, 1);
 
@@ -1118,9 +1119,9 @@ function fullMotion() {
 /* Reduced motion: three still scenes, no tweened morphing, no snapping, ambient motion off. */
 function stillMotion() {
   const SCENES = [
-    { intro: 1, form: 0, needle: -360, dock: 0, sea: 0, countRatio: 1, statRatio: 0, statDisc: 0, statDir: 0 },
-    { intro: 1, form: 1, needle: BEARING, dock: 0, sea: 0, countRatio: 1, statRatio: 0, statDisc: 0, statDir: 0 },
-    { intro: 1, form: 1, needle: BEARING, dock: 1, sea: 1, countRatio: 1, statRatio: 1, statDisc: 3, statDir: 1 }
+    { intro: 1, form: 0, needle: -360, dock: 0, sea: 0, docs: COUNTS.docs, docsEnd: 0, checksEnd: 0, record: 0 },
+    { intro: 1, form: 1, needle: BEARING, dock: 0, sea: 0, docs: COUNTS.docs, docsEnd: 0, checksEnd: 0, record: 0 },
+    { intro: 1, form: 1, needle: BEARING, dock: 1, sea: 1, docs: COUNTS.docs, docsEnd: COUNTS.docs, checksEnd: COUNTS.checks, record: COUNTS.record }
   ];
   live.paused = true;
   updateMotionButton();

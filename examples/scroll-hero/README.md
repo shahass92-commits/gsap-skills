@@ -35,6 +35,7 @@ npx serve examples/scroll-hero
 ## Customizing
 
 - **Copy and links:** edit the three `<article class="chapter">` blocks.
+- **Numbers:** `COUNTS` in the script. Each readout's label and screen-reader text sit beside it in the markup, so change them together. The copy says 5 vehicle documents, 9 checks before billing and 1 record per trip: match these to your own process before you publish.
 - **Colours:** the custom properties on `:root` (dark) and `:root[data-mode="light"]`. `readTheme()` picks which token each canvas layer uses.
 - **Location line:** the `.coords` paragraph.
 - **Logo:** replace the path in both `#mark` and `.fallback`, then set `BEARING` to the direction it points. The readout's screen-reader text and the `ENE · locked` label name that bearing too.
